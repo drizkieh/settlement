@@ -21,7 +21,7 @@ const ALLOWED_FUNCTIONS = [
 ];
 
 /**
- * JALANKAN FUNGSI INI 1 KALI DARI EDITOR APPS SCRIPT UNTUK MEMBUAT STRUKTUR TABEL OTOMATIS
+ * JALANKAN FUNGSI INI 1 KALI UNTUK MEMBUAT STRUKTUR TABEL OTOMATIS
  */
 function setupDatabase() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -52,6 +52,71 @@ function setupDatabase() {
   }
   
   Logger.log('Setup Database Berhasil!');
+}
+
+/**
+ * JALANKAN FUNGSI INI DARI EDITOR APPS SCRIPT UNTUK OTOMATIS MENGISI DATA DUMMY TEST
+ */
+function populateDummyData() {
+  setupDatabase();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const now = new Date();
+
+  // 1. Data Dummy Users
+  const uSheet = ss.getSheetByName(SHEETS.USERS);
+  if (uSheet.getLastRow() > 1) {
+    uSheet.getRange(2, 1, uSheet.getLastRow() - 1, uSheet.getLastColumn()).clearContent();
+  }
+  const usersData = [
+    ['admin', 'admin123', 'System Administrator', 'admin', true],
+    ['pm1', 'pm123', 'Budi Santoso (PM 1)', 'pm', true],
+    ['pm2', 'pm123', 'Dewi Lestari (PM 2)', 'pm', true]
+  ];
+  uSheet.getRange(2, 1, usersData.length, usersData[0].length).setValues(usersData);
+
+  // 2. Data Dummy CA
+  const caSheet = ss.getSheetByName(SHEETS.CA);
+  if (caSheet.getLastRow() > 1) {
+    caSheet.getRange(2, 1, caSheet.getLastRow() - 1, caSheet.getLastColumn()).clearContent();
+  }
+  const caData = [
+    ['CA0001', 'Original', '', 'SDR009', 'Site Sudirman Tower', 'PROJ-TELCO-01', 'CA/001/VIII/2026', 'Team Alpha', 'pm1', 5000000, 7000000, 2000000, 14000000, 'Active', 'admin', now],
+    ['CA0002', 'Additional', 'CA0001', 'SDR009', 'Site Sudirman Tower (Add)', 'PROJ-TELCO-01', 'CA/002/VIII/2026', 'Team Alpha', 'pm1', 2000000, 1000000, 500000, 3500000, 'Active', 'admin', now],
+    ['CA0003', 'Original', '', 'UPD155', 'Site Kuningan Epicentrum', 'PROJ-TELCO-02', 'CA/003/VIII/2026', 'Team Beta', 'pm1', 8000000, 6000000, 2500000, 16500000, 'Active', 'admin', now],
+    ['CA0004', 'Original', '', 'THM042', 'Site Thamrin Plaza', 'PROJ-TELCO-01', 'CA/004/VIII/2026', 'Team Gamma', 'pm2', 4500000, 5500000, 1500000, 11500000, 'Active', 'admin', now],
+    ['CA0005', 'Original', '', 'BDG012', 'Site Bandung Central', 'PROJ-TELCO-03', 'CA/005/VIII/2026', 'Team Delta', 'pm2', 6000000, 4000000, 3000000, 13000000, 'Draft', 'admin', now]
+  ];
+  caSheet.getRange(2, 1, caData.length, caData[0].length).setValues(caData);
+
+  // 3. Data Dummy Expenses
+  const expSheet = ss.getSheetByName(SHEETS.EXPENSES);
+  if (expSheet.getLastRow() > 1) {
+    expSheet.getRange(2, 1, expSheet.getLastRow() - 1, expSheet.getLastColumn()).clearContent();
+  }
+  const expData = [
+    ['EXP0001', 'CA0001', 'Material (Local)', 'Beli kabel UTP Belden 1 roll & RJ45', 1850000, '2026-08-10', 'pm1', now],
+    ['EXP0002', 'CA0001', 'Services (Jasa)', 'Upah teknisi instalasi grounding 2 hari', 2500000, '2026-08-11', 'pm1', now],
+    ['EXP0003', 'CA0001', 'Mob/Demob', 'Sewa mobil pick-up & bensin tim', 950000, '2026-08-12', 'pm1', now],
+    ['EXP0004', 'CA0002', 'Material (Local)', 'Beli konektor feeder & pipa conduit', 1200000, '2026-08-14', 'pm1', now],
+    ['EXP0005', 'CA0003', 'Material (Local)', 'Beli patch cord optic & OTB box', 3400000, '2026-08-12', 'pm1', now],
+    ['EXP0006', 'CA0003', 'Services (Jasa)', 'Biaya terminasi & splicing kabel fiber', 2800000, '2026-08-13', 'pm1', now],
+    ['EXP0007', 'CA0004', 'Mob/Demob', 'Tiket travel & akomodasi teknisi', 1100000, '2026-08-15', 'pm2', now]
+  ];
+  expSheet.getRange(2, 1, expData.length, expData[0].length).setValues(expData);
+
+  // 4. Data Dummy Settlements
+  const stlSheet = ss.getSheetByName(SHEETS.SETTLEMENTS);
+  if (stlSheet.getLastRow() > 1) {
+    stlSheet.getRange(2, 1, stlSheet.getLastRow() - 1, stlSheet.getLastColumn()).clearContent();
+  }
+  const stlData = [
+    ['STL0001', 'CA0001', 'SDR009', 'PROJ-TELCO-01', 5300000, '', 'struk_kabel_dan_jasa.pdf', 'Approved', 'Settlement termin 1 site Sudirman', 'pm1', '2026-08-13', 'admin', '2026-08-14'],
+    ['STL0002', 'CA0002', 'SDR009', 'PROJ-TELCO-01', 1200000, '', 'nota_material_tambahan.jpg', 'Pending Review', 'Settlement additional material', 'pm1', '2026-08-15', '', ''],
+    ['STL0003', 'CA0003', 'UPD155', 'PROJ-TELCO-02', 6200000, '', 'struk_terminasi_fiber.pdf', 'Pending Review', 'Klaim struk terminasi dan OTB', 'pm1', '2026-08-16', '', '']
+  ];
+  stlSheet.getRange(2, 1, stlData.length, stlData[0].length).setValues(stlData);
+
+  Logger.log('Data Dummy Berhasil Diisi ke Seluruh Sheet!');
 }
 
 // ---- HTTP HANDLERS ----
