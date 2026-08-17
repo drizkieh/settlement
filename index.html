@@ -23,46 +23,65 @@
     --radius:14px;
     --shadow:0 1px 2px rgba(19,42,78,.04), 0 8px 24px -12px rgba(19,42,78,.12);
   }
+
+  html.dark {
+    --navy:#1E293B;
+    --navy-dark:#0F172A;
+    --teal:#14B8A6;
+    --teal-light:#134E4A;
+    --amber:#F59E0B;
+    --amber-light:#78350F;
+    --red:#EF4444;
+    --red-light:#7F1D1D;
+    --slate:#94A3B8;
+    --bg:#0F172A;
+    --card:#1E293B;
+    --border:#334155;
+    --text:#F8FAFC;
+    --text-soft:#94A3B8;
+    --shadow:0 4px 20px rgba(0,0,0,.4);
+  }
+
   *{box-sizing:border-box;}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .2s, color .2s;}
   ::selection{background:var(--teal-light);}
   button{font-family:inherit;cursor:pointer;}
-  input,select,textarea{font-family:inherit;}
+  input,select,textarea{font-family:inherit;background:var(--card);color:var(--text);border:1px solid var(--border);}
 
   /* ---------- Login ---------- */
-  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--navy-dark),var(--navy) 60%);}
-  .login-card{width:360px;background:var(--card);border-radius:20px;padding:36px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);}
+  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--navy-dark),var(--navy) 60%);padding:20px;}
+  .login-card{width:100%;max-width:380px;background:var(--card);border-radius:20px;padding:36px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
   .login-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
-  .login-brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0B7568);}
-  .login-brand h1{font-size:19px;margin:0;letter-spacing:.3px;}
+  .login-brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0B7568);}
+  .login-brand h1{font-size:20px;margin:0;color:var(--text);}
   .login-brand span{display:block;font-size:11px;color:var(--text-soft);}
   .field{margin-bottom:14px;}
   .field label{display:block;font-size:12.5px;color:var(--text-soft);margin-bottom:6px;font-weight:600;}
-  .field input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;transition:border .15s;}
+  .field input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;}
   .field input:focus{border-color:var(--teal);}
-  .btn-primary{width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;margin-top:6px;}
-  .btn-primary:hover{background:var(--navy-dark);}
+  .btn-primary{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;margin-top:8px;transition:opacity .15s;}
+  .btn-primary:hover{opacity:.9;}
   .login-error{color:var(--red);font-size:12.5px;margin-top:10px;min-height:16px;}
   .login-hint{margin-top:18px;font-size:11.5px;color:var(--text-soft);line-height:1.5;border-top:1px dashed var(--border);padding-top:14px;}
 
   /* ---------- App shell ---------- */
   #app{display:none;min-height:100vh;}
-  .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
-  .sidebar{background:var(--navy);color:#cfd8e8;padding:22px 16px;display:flex;flex-direction:column;}
+  .layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+  .sidebar{background:var(--navy);color:#cfd8e8;padding:22px 16px;display:flex;flex-direction:column;border-right:1px solid var(--border);}
   .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px;}
   .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--teal),#0B7568);flex-shrink:0;}
-  .brand h1{font-size:16.5px;color:#fff;margin:0;}
+  .brand h1{font-size:17px;color:#fff;margin:0;}
   .brand span{font-size:10.5px;color:#8fa0bd;}
   .nav{list-style:none;padding:0;margin:0;flex:1;}
-  .nav li{margin-bottom:2px;}
-  .nav button{width:100%;text-align:left;background:none;border:none;color:#B7C3D9;padding:10px 12px;border-radius:9px;font-size:13.5px;display:flex;align-items:center;gap:10px;}
-  .nav button:hover{background:rgba(255,255,255,.06);color:#fff;}
+  .nav li{margin-bottom:4px;}
+  .nav button{width:100%;text-align:left;background:none;border:none;color:#B7C3D9;padding:10px 12px;border-radius:9px;font-size:13.5px;display:flex;align-items:center;gap:10px;transition:.15s;}
+  .nav button:hover{background:rgba(255,255,255,.08);color:#fff;}
   .nav button.active{background:var(--teal);color:#fff;font-weight:600;}
   .nav .icon{width:16px;text-align:center;font-size:14px;}
   .sidebar-foot{border-top:1px solid rgba(255,255,255,.1);padding-top:14px;font-size:12.5px;}
   .role-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;background:rgba(14,156,140,.25);color:#7CE0CE;margin-top:4px;}
-  .logout-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.15);color:#B7C3D9;width:100%;padding:7px;border-radius:8px;font-size:12px;}
-  .logout-btn:hover{color:#fff;border-color:rgba(255,255,255,.3);}
+  .logout-btn{margin-top:12px;background:none;border:1px solid rgba(255,255,255,.2);color:#B7C3D9;width:100%;padding:8px;border-radius:8px;font-size:12px;}
+  .logout-btn:hover{color:#fff;border-color:rgba(255,255,255,.4);}
 
   .main{padding:26px 32px 60px;overflow-x:hidden;}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
@@ -75,9 +94,9 @@
 
   .grid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
   .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;}
-  .stat-card .ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .stat-card .ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
   .stat-card .lbl{font-size:12.5px;color:var(--text-soft);}
-  .stat-card .val{font-size:19px;font-weight:700;margin-top:2px;}
+  .stat-card .val{font-size:20px;font-weight:700;margin-top:2px;}
   .ic.funds{background:var(--teal-light);color:var(--teal);}
   .ic.sites{background:#E7ECFB;color:#3A57C4;}
   .ic.pending{background:var(--amber-light);color:var(--amber);}
@@ -88,40 +107,41 @@
   .grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;}
 
   table{width:100%;border-collapse:collapse;font-size:13px;}
-  thead th{text-align:left;color:var(--text-soft);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border);padding:9px 10px;white-space:nowrap;}
-  tbody td{padding:10px;border-bottom:1px solid #F0F2F7;white-space:nowrap;}
+  thead th{text-align:left;color:var(--text-soft);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border);padding:10px;white-space:nowrap;}
+  tbody td{padding:10px;border-bottom:1px solid var(--border);white-space:nowrap;}
   tbody tr.additional-row td:first-child{padding-left:26px;color:var(--text-soft);}
-  tbody tr:hover{background:#FAFBFD;}
+  tbody tr:hover{background:rgba(0,0,0,.02);}
+  html.dark tbody tr:hover{background:rgba(255,255,255,.02);}
   .num{text-align:right;font-variant-numeric:tabular-nums;}
 
   .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
-  .badge.Draft{background:var(--amber-light);color:#B4761F;}
-  .badge.Active{background:var(--teal-light);color:#0B7568;}
+  .badge.Draft{background:var(--amber-light);color:var(--amber);}
+  .badge.Active{background:var(--teal-light);color:var(--teal);}
   .badge.Settled{background:#E7ECFB;color:#3A57C4;}
   .badge.Closed{background:#EDEFF3;color:#5B6B84;}
-  .badge.PendingReview{background:var(--amber-light);color:#B4761F;}
-  .badge.Approved{background:var(--teal-light);color:#0B7568;}
-  .badge.Rejected{background:var(--red-light);color:#B32E38;}
+  .badge.PendingReview{background:var(--amber-light);color:var(--amber);}
+  .badge.Approved{background:var(--teal-light);color:var(--teal);}
+  .badge.Rejected{background:var(--red-light);color:var(--red);}
 
-  .empty{color:var(--text-soft);font-size:13px;padding:20px 4px;text-align:center;}
+  .empty{color:var(--text-soft);font-size:13px;padding:24px 4px;text-align:center;}
 
-  /* donut */
+  /* donut chart */
   .donut-wrap{display:flex;align-items:center;gap:22px;}
-  .donut{width:150px;height:150px;border-radius:50%;flex-shrink:0;}
+  .donut{width:140px;height:140px;border-radius:50%;flex-shrink:0;position:relative;}
+  .donut .hole{position:absolute;inset:24px;background:var(--card);border-radius:50%;}
   .legend{flex:1;}
-  .legend-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:13px;}
+  .legend-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:12.5px;}
   .legend-row:last-child{border-bottom:none;}
   .legend-left{display:flex;align-items:center;gap:8px;}
   .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
-  .legend-amt{font-weight:700;font-size:12.5px;}
+  .legend-amt{font-weight:700;}
   .legend-pct{color:var(--text-soft);font-size:11px;margin-left:5px;}
 
-  .btn{padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--text);}
-  .btn:hover{background:#F5F7FA;}
+  .btn{padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+  .btn:hover{background:rgba(0,0,0,.04);}
   .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
-  .btn.primary:hover{background:var(--navy-dark);}
   .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal);}
-  .btn.teal:hover{background:#0B7568;}
+  .btn.teal:hover{opacity:.9;}
   .btn.sm{padding:5px 10px;font-size:12px;}
   .btn.danger{background:var(--red);color:#fff;border-color:var(--red);}
 
@@ -131,29 +151,24 @@
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .form-grid .full{grid-column:1/-1;}
   .form-field label{display:block;font-size:12px;font-weight:600;color:var(--text-soft);margin-bottom:5px;}
-  .form-field input, .form-field select, .form-field textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:13.5px;outline:none;}
+  .form-field input, .form-field select, .form-field textarea{width:100%;padding:9px 11px;border-radius:9px;font-size:13.5px;outline:none;}
   .form-field input:focus, .form-field select:focus, .form-field textarea:focus{border-color:var(--teal);}
   .form-actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;}
 
   .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;}
   .tab-btn{padding:9px 14px;background:none;border:none;font-size:13px;font-weight:600;color:var(--text-soft);border-bottom:2px solid transparent;}
-  .tab-btn.active{color:var(--navy);border-bottom-color:var(--teal);}
+  .tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
 
-  .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:26px;text-align:center;color:var(--text-soft);font-size:13px;cursor:pointer;transition:border .15s,background .15s;}
+  .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;color:var(--text-soft);font-size:13px;cursor:pointer;transition:.15s;}
   .upload-zone:hover, .upload-zone.drag{border-color:var(--teal);background:var(--teal-light);}
-  .upload-zone .up-ic{font-size:26px;margin-bottom:8px;}
-  .file-preview{margin-top:10px;font-size:12.5px;color:var(--teal);display:none;}
+  .upload-zone .up-ic{font-size:26px;margin-bottom:6px;}
+  .file-preview{margin-top:10px;font-size:12.5px;color:var(--teal);font-weight:600;display:none;}
 
-  .toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:999;}
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:999;}
   .toast.show{opacity:1;transform:translateY(0);}
   .toast.err{background:var(--red);}
 
-  .modal-bg{position:fixed;inset:0;background:rgba(13,31,60,.45);display:none;align-items:center;justify-content:center;z-index:900;padding:20px;}
-  .modal-bg.show{display:flex;}
-  .modal{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:480px;max-height:90vh;overflow:auto;}
-  .modal h3{margin:0 0 14px;font-size:16px;}
-
-  .progress-bar{height:6px;border-radius:6px;background:#EDEFF3;overflow:hidden;margin-top:6px;}
+  .progress-bar{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-top:6px;}
   .progress-bar > div{height:100%;background:var(--teal);}
   .progress-bar.over > div{background:var(--red);}
   .muted{color:var(--text-soft);}
@@ -162,10 +177,8 @@
 
   @media (max-width:900px){
     .layout{grid-template-columns:1fr;}
-    .sidebar{position:sticky;top:0;z-index:50;flex-direction:row;overflow-x:auto;padding:12px;}
+    .sidebar{padding:12px;flex-direction:row;overflow-x:auto;}
     .brand{padding:0 10px 0 0;}
-    .nav{display:flex;flex:none;}
-    .nav li{margin:0 2px;}
     .sidebar-foot{display:none;}
     .grid-stats{grid-template-columns:1fr;}
     .grid-2{grid-template-columns:1fr;}
@@ -196,11 +209,11 @@
     </div>
     <button class="btn-primary" onclick="doLogin()">Masuk</button>
     <div class="login-error" id="loginError"></div>
-    <div class="login-hint">Demo (mode preview browser): <b>admin</b> / <b>admin123</b> atau <b>pm1</b> / <b>pm123</b>.</div>
+    <div class="login-hint" id="loginHint">Mode Demo: <b>admin</b> / <b>admin123</b> atau <b>pm1</b> / <b>pm123</b>.</div>
   </div>
 </div>
 
-<!-- ===================== APP ===================== -->
+<!-- ===================== APP SHELL ===================== -->
 <div id="app">
   <div class="layout">
     <aside class="sidebar">
@@ -238,7 +251,7 @@
         </div>
       </div>
 
-      <!-- ---------- DASHBOARD PAGE ---------- -->
+      <!-- ---------- DASHBOARD ---------- -->
       <section id="page-dashboard" class="page">
         <div class="grid-stats">
           <div class="stat-card"><div class="ic funds">&#128179;</div><div><div class="lbl">Total CA Funds</div><div class="val" id="statFunds">Rp 0</div></div></div>
@@ -264,7 +277,7 @@
           <div class="panel">
             <h3 style="margin-top:0;">Expense Breakdown</h3>
             <div class="donut-wrap">
-              <div class="donut" id="donutEl"></div>
+              <div class="donut" id="donutEl"><div class="hole"></div></div>
               <div class="legend" id="legendEl"></div>
             </div>
           </div>
@@ -274,7 +287,7 @@
           <h3 style="margin-top:0;">Recent Settlements</h3>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>Site</th><th>Project</th><th class="num">Amount</th><th>Status</th></tr></thead>
+              <thead><tr><th>ID</th><th>Site</th><th>Project</th><th class="num">Amount</th><th>Status</th></tr></thead>
               <tbody id="recentSettleBody"></tbody>
             </table>
             <div class="empty" id="recentSettleEmpty" style="display:none;">Belum ada settlement.</div>
@@ -282,7 +295,7 @@
         </div>
       </section>
 
-      <!-- ---------- MASTER DATA PAGE (admin) ---------- -->
+      <!-- ---------- MASTER DATA (Admin Only) ---------- -->
       <section id="page-master" class="page" style="display:none;">
         <div class="tabs">
           <button class="tab-btn active" data-tab="ca" onclick="switchMasterTab('ca')">Master CA</button>
@@ -312,13 +325,13 @@
                 <select id="mStatus"><option>Draft</option><option>Active</option></select>
               </div>
             </div>
-            <div class="form-actions"><button class="btn primary" onclick="submitCA()">Simpan CA</button></div>
+            <div class="form-actions"><button class="btn teal" onclick="submitCA()">Simpan CA</button></div>
           </div>
 
           <div class="panel">
             <div class="panel-head">
               <h3>Daftar Master CA</h3>
-              <input class="search-input" id="masterSearch" placeholder="Cari..." oninput="renderMasterCaTable()" />
+              <input class="search-input" id="masterSearch" placeholder="Cari CA..." oninput="renderMasterCaTable()" />
             </div>
             <div style="overflow-x:auto;">
               <table>
@@ -333,12 +346,12 @@
           <div class="panel">
             <div class="panel-head"><h3>Tambah User</h3></div>
             <div class="form-grid">
-              <div class="form-field"><label>Username</label><input id="uUsername" /></div>
-              <div class="form-field"><label>Password</label><input id="uPassword" type="text" /></div>
-              <div class="form-field"><label>Nama Lengkap</label><input id="uFullName" /></div>
+              <div class="form-field"><label>Username</label><input id="uUsername" placeholder="username" /></div>
+              <div class="form-field"><label>Password</label><input id="uPassword" type="text" placeholder="password" /></div>
+              <div class="form-field"><label>Nama Lengkap</label><input id="uFullName" placeholder="Nama Lengkap" /></div>
               <div class="form-field"><label>Role</label><select id="uRole"><option value="pm">pm</option><option value="admin">admin</option></select></div>
             </div>
-            <div class="form-actions"><button class="btn primary" onclick="submitUser()">Simpan User</button></div>
+            <div class="form-actions"><button class="btn teal" onclick="submitUser()">Simpan User</button></div>
           </div>
           <div class="panel">
             <h3 style="margin-top:0;">Daftar User</h3>
@@ -347,20 +360,20 @@
         </div>
       </section>
 
-      <!-- ---------- EXPENSE ENTRY PAGE ---------- -->
+      <!-- ---------- EXPENSE ENTRY ---------- -->
       <section id="page-expense" class="page" style="display:none;">
         <div class="panel">
           <div class="panel-head"><h3>Catat Pengeluaran</h3></div>
           <div class="form-grid">
-            <div class="form-field"><label>CA</label><select id="eCaId" onchange="renderExpenseList()"></select></div>
+            <div class="form-field"><label>CA Target</label><select id="eCaId" onchange="renderExpenseList()"></select></div>
             <div class="form-field"><label>Kategori</label>
               <select id="eCategory"><option>Material (Local)</option><option>Services (Jasa)</option><option>Mob/Demob</option><option>Other</option></select>
             </div>
-            <div class="form-field"><label>Tanggal</label><input id="eDate" type="date" /></div>
+            <div class="form-field"><label>Tanggal Pengeluaran</label><input id="eDate" type="date" /></div>
             <div class="form-field"><label>Jumlah (Rp)</label><input id="eAmount" type="number" placeholder="0" /></div>
-            <div class="form-field full"><label>Keterangan</label><input id="eDesc" placeholder="mis. beli kabel UTP" /></div>
+            <div class="form-field full"><label>Keterangan / Item</label><input id="eDesc" placeholder="mis. Beli kabel UTP & konektor RJ45" /></div>
           </div>
-          <div class="form-actions"><button class="btn primary" onclick="submitExpense()">Simpan Pengeluaran</button></div>
+          <div class="form-actions"><button class="btn teal" onclick="submitExpense()">Simpan Pengeluaran</button></div>
         </div>
 
         <div class="panel" id="expenseBudgetPanel" style="display:none;">
@@ -369,35 +382,35 @@
         </div>
 
         <div class="panel">
-          <h3 style="margin-top:0;">Riwayat Pengeluaran</h3>
+          <h3 style="margin-top:0;">Riwayat Pengeluaran CA Ini</h3>
           <div style="overflow-x:auto;">
             <table><thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th class="num">Jumlah</th><th>Input Oleh</th></tr></thead><tbody id="expenseTableBody"></tbody></table>
-            <div class="empty" id="expenseTableEmpty" style="display:none;">Pilih CA untuk melihat riwayat pengeluaran.</div>
+            <div class="empty" id="expenseTableEmpty" style="display:none;">Belum ada pengeluaran dicatat.</div>
           </div>
         </div>
       </section>
 
-      <!-- ---------- SETTLEMENT PAGE ---------- -->
+      <!-- ---------- SETTLEMENT ---------- -->
       <section id="page-settlement" class="page" style="display:none;">
         <div class="panel">
-          <div class="panel-head"><h3>Ajukan Settlement</h3></div>
+          <div class="panel-head"><h3>Ajukan Settlement (Klaim Struk)</h3></div>
           <div class="form-grid">
-            <div class="form-field"><label>CA</label><select id="sCaId" onchange="renderSettlementBudgetInfo()"></select></div>
-            <div class="form-field"><label>Jumlah Settlement (Rp)</label><input id="sAmount" type="number" placeholder="0" /></div>
-            <div class="form-field full" id="sBudgetInfo" style="display:none;font-size:12.5px;color:var(--text-soft);margin-top:-6px;"></div>
-            <div class="form-field full"><label>Catatan</label><input id="sNotes" placeholder="Opsional" /></div>
+            <div class="form-field"><label>Pilih CA</label><select id="sCaId" onchange="renderSettlementBudgetInfo()"></select></div>
+            <div class="form-field"><label>Jumlah Pengeluaran Struk (Rp)</label><input id="sAmount" type="number" placeholder="0" /></div>
+            <div class="form-field full" id="sBudgetInfo" style="display:none;font-size:12.5px;color:var(--text-soft);"></div>
+            <div class="form-field full"><label>Catatan Settlement</label><input id="sNotes" placeholder="mis. Settlement final material site UPD155" /></div>
             <div class="form-field full">
-              <label>Struk / Nota</label>
+              <label>Lampiran Struk / Nota (Maks 10 MB)</label>
               <div class="upload-zone" id="uploadZone" onclick="document.getElementById('sFile').click()">
                 <div class="up-ic">&#9729;</div>
-                <div>Drag & drop struk/nota atau klik untuk upload</div>
-                <div style="font-size:11px;margin-top:4px;">JPG/PNG/PDF, akan disimpan ke Google Drive</div>
+                <div>Drag & drop struk atau klik untuk memilih file</div>
+                <div style="font-size:11px;margin-top:4px;">Mendukung format JPG, PNG, atau PDF</div>
                 <div class="file-preview" id="filePreview"></div>
               </div>
               <input type="file" id="sFile" accept="image/*,.pdf" style="display:none;" onchange="handleFileSelect(this.files)" />
             </div>
           </div>
-          <div class="form-actions"><button class="btn primary" onclick="submitSettlement()">Kirim Settlement</button></div>
+          <div class="form-actions"><button class="btn teal" onclick="submitSettlement()">Kirim Settlement</button></div>
         </div>
 
         <div class="panel">
@@ -420,37 +433,37 @@
         </div>
       </section>
 
-      <!-- ---------- REPORTS PAGE ---------- -->
+      <!-- ---------- REPORTS ---------- -->
       <section id="page-reports" class="page" style="display:none;">
         <div class="panel">
           <div class="panel-head">
-            <h3>Laporan Pengeluaran per CA</h3>
+            <h3>Laporan Realisasi & Sisa Budget CA</h3>
             <button class="btn sm" onclick="exportCsv()">&#8681; Export CSV</button>
           </div>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>CA ID</th><th>Site</th><th>Project</th><th class="num">Budget</th><th class="num">Realisasi</th><th class="num">Sisa</th><th>Status</th></tr></thead>
+              <thead><tr><th>CA ID</th><th>Site</th><th>Project</th><th class="num">Budget</th><th class="num">Realisasi</th><th class="num">Sisa Budget</th><th>Status</th></tr></thead>
               <tbody id="reportTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ---------- SETTINGS PAGE ---------- -->
+      <!-- ---------- SETTINGS ---------- -->
       <section id="page-settings" class="page" style="display:none;">
         <div class="panel">
           <h3 style="margin-top:0;">Preferensi Tampilan</h3>
-          <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;">
-            <input type="checkbox" id="darkToggle" onchange="toggleDark()" /> Dark Mode
+          <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;">
+            <input type="checkbox" id="darkToggle" onchange="toggleDark()" /> Dark Mode Aktif
           </label>
         </div>
         <div class="panel">
-          <h3 style="margin-top:0;">Info Akun</h3>
+          <h3 style="margin-top:0;">Info Akun Pengguna</h3>
           <table>
             <tbody>
               <tr><td class="muted">Username</td><td id="setUsername">-</td></tr>
-              <tr><td class="muted">Nama</td><td id="setFullName">-</td></tr>
-              <tr><td class="muted">Role</td><td id="setRole">-</td></tr>
+              <tr><td class="muted">Nama Lengkap</td><td id="setFullName">-</td></tr>
+              <tr><td class="muted">Role Otoritas</td><td id="setRole">-</td></tr>
             </tbody>
           </table>
         </div>
@@ -464,11 +477,12 @@
 
 <script>
 /* =========================================================
-   CASYS front-end
-   - Talks to Google Apps Script backend via google.script.run
-   - Falls back to in-memory DEMO data when opened as a plain
-     HTML file in a browser (e.g. previewing on GitHub Pages)
+   CASYS FRONTEND LOGIC
 ========================================================= */
+
+// TEMPELKAN URL DEPLOY APPS SCRIPT ANDA DI SINI
+const GAS_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const USE_BACKEND = GAS_URL && GAS_URL.indexOf('PASTE_') === -1;
 
 const CATEGORY_COLORS = {
   'Material (Local)': '#0E9C8C',
@@ -477,49 +491,32 @@ const CATEGORY_COLORS = {
   'Other': '#E8A33D'
 };
 
-let CURRENT_USER = null; // {username, fullName, role}
-let STATE = { caList: [], expenses: {}, settlements: [], users: [] };
+let CURRENT_USER = null;
+let STATE = { caList: [], settlements: [], users: [] };
+let selectedFile = null;
 
-/* ---------- backend config ----------
-   Setelah deploy Code.gs sebagai Web App, tempel URL-nya di sini.
-   Selama masih placeholder di bawah, app otomatis jalan di mode DEMO
-   (data di memori browser, tidak tersimpan permanen) — cocok untuk
-   preview UI sebelum backend siap.
------------------------------------------------------------------- */
-const GAS_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
-const USE_BACKEND = GAS_URL && GAS_URL.indexOf('PASTE_') === -1;
-
-/* ---------- demo data (browser preview only) ---------- */
+/* ---------- IN-MEMORY DEMO FALLBACK (JIKA BACKEND BELUM DIPASANG) ---------- */
 const DEMO = {
   users: [
     { username: 'admin', password: 'admin123', fullName: 'Administrator', role: 'admin', active: true },
-    { username: 'pm1', password: 'pm123', fullName: 'Budi PM', role: 'pm', active: true }
+    { username: 'pm1', password: 'pm123', fullName: 'Budi Project Manager', role: 'pm', active: true }
   ],
   ca: [
-    { caId:'CA0001', type:'Original', parentCaId:'', siteId:'SDR009', siteName:'Site Sudirman', projectId:'PROJ-101', noCA:'CA/001/2026', teamName:'Team A', pic:'pm1', budgetMaterial:5360000, budgetJasa:7000000, budgetMobDemob:2000000, budgetTotal:14360000, status:'Active' },
-    { caId:'CA0002', type:'Original', parentCaId:'', siteId:'UPD155', siteName:'Site Kuningan', projectId:'PROJ-101', noCA:'CA/002/2026', teamName:'Team B', pic:'pm1', budgetMaterial:6860000, budgetJasa:7500000, budgetMobDemob:2000000, budgetTotal:16360000, status:'Draft' },
-    { caId:'CA0003', type:'Additional', parentCaId:'CA0002', siteId:'UPD155', siteName:'Site Kuningan', projectId:'PROJ-101', noCA:'CA/002-A/2026', teamName:'Team B', pic:'pm1', budgetMaterial:1200000, budgetJasa:0, budgetMobDemob:0, budgetTotal:1200000, status:'Draft' },
-    { caId:'CA0004', type:'Original', parentCaId:'', siteId:'UPD221', siteName:'Site Menteng', projectId:'PROJ-102', noCA:'CA/003/2026', teamName:'Team A', pic:'admin', budgetMaterial:4810000, budgetJasa:7000000, budgetMobDemob:2000000, budgetTotal:13810000, status:'Active' }
+    { caId:'CA0001', type:'Original', parentCaId:'', siteId:'SDR009', siteName:'Site Sudirman', projectId:'PROJ-101', noCA:'CA/001/2026', teamName:'Team Alpha', pic:'pm1', budgetMaterial:5360000, budgetJasa:7000000, budgetMobDemob:2000000, budgetTotal:14360000, status:'Active' },
+    { caId:'CA0002', type:'Original', parentCaId:'', siteId:'UPD155', siteName:'Site Kuningan', projectId:'PROJ-101', noCA:'CA/002/2026', teamName:'Team Beta', pic:'pm1', budgetMaterial:6860000, budgetJasa:7500000, budgetMobDemob:2000000, budgetTotal:16360000, status:'Active' }
   ],
   expenses: {
     'CA0001': [
-      { expenseId:'EXP0001', caId:'CA0001', category:'Material (Local)', description:'Kabel & konektor', amount:2100000, date:'2026-08-02', inputBy:'pm1' },
-      { expenseId:'EXP0002', caId:'CA0001', category:'Services (Jasa)', description:'Jasa instalasi', amount:3500000, date:'2026-08-04', inputBy:'pm1' }
+      { expenseId:'EXP0001', caId:'CA0001', category:'Material (Local)', description:'Beli kabel & konektor', amount:2100000, date:'2026-08-02', inputBy:'pm1' },
+      { expenseId:'EXP0002', caId:'CA0001', category:'Services (Jasa)', description:'Biaya jasa teknisi', amount:3500000, date:'2026-08-04', inputBy:'pm1' }
     ]
   },
   settlements: [
-    { settlementId:'STL0001', caId:'CA0002', siteId:'UPD155', projectId:'PROJ-101', amount:16360000, receiptLink:'', status:'Pending Review', notes:'', submittedBy:'pm1', submittedDate:'2026-08-10 09:12:00' }
+    { settlementId:'STL0001', caId:'CA0001', siteId:'SDR009', projectId:'PROJ-101', amount:5600000, receiptLink:'#', status:'Approved', notes:'Settlement awal', submittedBy:'pm1' }
   ]
 };
 
-/* ---------- backend bridge ----------
-   Frontend (GitHub Pages) tidak bisa pakai google.script.run karena itu
-   hanya tersedia kalau HTML di-serve langsung dari Apps Script.
-   Jadi kita panggil Web App Apps Script via fetch() biasa.
-   Content-Type text/plain sengaja dipakai supaya browser TIDAK mengirim
-   CORS preflight (OPTIONS) — Apps Script Web App tidak bisa menjawab
-   preflight, jadi request akan gagal kalau pakai application/json.
------------------------------------------------------------------- */
+/* ---------- BRIDGE NETWORK CALL ---------- */
 function callBackend(fnName, args, onSuccess, onError){
   if (USE_BACKEND){
     fetch(GAS_URL, {
@@ -529,12 +526,11 @@ function callBackend(fnName, args, onSuccess, onError){
     })
     .then(r => r.json())
     .then(res => {
-      if (res && res.__error){ (onError||console.error)(res.__error); return; }
+      if (res && res.__error){ (onError||console.error)(res.__error); toast(res.__error, true); return; }
       onSuccess(res);
     })
-    .catch(err => { if (onError) onError(err); else console.error(err); });
+    .catch(err => { if (onError) onError(err); else { console.error(err); toast('Gagal menghubungi server.', true); } });
   } else {
-    // demo fallback (data hanya di memori browser, hilang saat refresh)
     setTimeout(() => {
       try { onSuccess(demoDispatch(fnName, args)); }
       catch(e){ if (onError) onError(e); else console.error(e); }
@@ -546,9 +542,9 @@ function demoDispatch(fnName, args){
   switch(fnName){
     case 'login': {
       const [u,p] = args;
-      const found = DEMO.users.find(x=>x.username.toLowerCase()===String(u).toLowerCase());
+      const found = DEMO.users.find(x => x.username.toLowerCase() === String(u).toLowerCase());
       if (!found) return { ok:false, message:'User tidak ditemukan.' };
-      if (!found.active) return { ok:false, message:'Akun tidak aktif.' };
+      if (!found.active) return { ok:false, message:'Akun nonaktif.' };
       if (found.password !== p) return { ok:false, message:'Password salah.' };
       return { ok:true, user:{ username:found.username, fullName:found.fullName, role:found.role } };
     }
@@ -557,13 +553,13 @@ function demoDispatch(fnName, args){
       const caList = visibleCaDemo(username, role);
       const ids = caList.map(c=>c.caId);
       let allExp = [];
-      Object.keys(DEMO.expenses).forEach(k=>{ if (ids.indexOf(k)!==-1) allExp = allExp.concat(DEMO.expenses[k]); });
+      Object.keys(DEMO.expenses).forEach(k => { if (ids.indexOf(k)!==-1) allExp = allExp.concat(DEMO.expenses[k]); });
       const settlements = DEMO.settlements.filter(s=>ids.indexOf(s.caId)!==-1);
-      const totalFunds = caList.reduce((s,c)=>s+c.budgetTotal,0);
+      const totalFunds = caList.reduce((s,c)=>s+c.budgetTotal, 0);
       const activeSites = new Set(caList.filter(c=>c.status==='Active'||c.status==='Draft').map(c=>c.siteId)).size;
       const pendingSettlements = settlements.filter(s=>s.status==='Pending Review').length;
       const breakdown = {'Material (Local)':0,'Services (Jasa)':0,'Mob/Demob':0,'Other':0};
-      allExp.forEach(e=>{ breakdown[breakdown.hasOwnProperty(e.category)?e.category:'Other'] += e.amount; });
+      allExp.forEach(e => { breakdown[breakdown.hasOwnProperty(e.category)?e.category:'Other'] += e.amount; });
       const recentSettlements = settlements.slice(0,6).map(s=>({settlementId:s.settlementId,siteId:s.siteId,projectId:s.projectId,amount:s.amount,status:s.status}));
       return { totalFunds, activeSites, pendingSettlements, breakdown, caList, recentSettlements };
     }
@@ -592,35 +588,25 @@ function demoDispatch(fnName, args){
       const [payload, actingUser] = args;
       const id = 'STL' + String(Math.floor(Math.random()*9000)+1000);
       const ca = DEMO.ca.find(c=>c.caId===payload.caId) || {};
-      const link = payload.fileBase64 ? '#demo-receipt' : '';
-      DEMO.settlements.unshift({settlementId:id, caId:payload.caId, siteId:ca.siteId, projectId:ca.projectId, amount:Number(payload.amount)||0, receiptLink:link, status:'Pending Review', notes:payload.notes||'', submittedBy:actingUser, submittedDate:new Date().toISOString()});
-      return { ok:true, settlementId:id, receiptLink: link };
+      DEMO.settlements.unshift({settlementId:id, caId:payload.caId, siteId:ca.siteId, projectId:ca.projectId, amount:Number(payload.amount)||0, receiptLink:'#', status:'Pending Review', notes:payload.notes||'', submittedBy:actingUser, submittedDate:new Date().toISOString()});
+      return { ok:true, settlementId:id, receiptLink:'#' };
     }
     case 'reviewSettlement': {
       const [id, decision] = args;
       const s = DEMO.settlements.find(x=>x.settlementId===id);
       if (s) s.status = decision;
-      if (decision === 'Approved' && s){
-        const ca = DEMO.ca.find(c=>c.caId===s.caId);
-        if (ca){
-          const approvedTotal = DEMO.settlements.filter(x=>x.caId===ca.caId && x.status==='Approved').reduce((a,b)=>a+b.amount,0);
-          if (approvedTotal >= ca.budgetTotal) ca.status = 'Settled';
-        }
-      }
       return { ok:true };
     }
-    case 'closeCA': {
-      const [caId] = args;
+    case 'setCaStatus': {
+      const [caId, status] = args;
       const ca = DEMO.ca.find(c=>c.caId===caId);
-      if (!ca) return { ok:false, message:'CA tidak ditemukan.' };
-      if (ca.status !== 'Settled') return { ok:false, message:'CA belum Settled.' };
-      ca.status = 'Closed';
+      if (ca) ca.status = status;
       return { ok:true };
     }
     case 'getUsers': return DEMO.users.map(u=>({username:u.username,fullName:u.fullName,role:u.role,active:u.active}));
     case 'createUser': {
       const [payload] = args;
-      if (DEMO.users.some(u=>u.username.toLowerCase()===payload.username.toLowerCase())) return {ok:false,message:'Username sudah dipakai.'};
+      if (DEMO.users.some(u=>u.username.toLowerCase()===payload.username.toLowerCase())) return {ok:false,message:'Username sudah ada.'};
       DEMO.users.push({username:payload.username,password:payload.password,fullName:payload.fullName,role:payload.role,active:true});
       return { ok:true };
     }
@@ -632,31 +618,28 @@ function visibleCaDemo(username, role){
   return DEMO.ca.filter(c => String(c.pic).toLowerCase() === String(username).toLowerCase());
 }
 
-/* ---------- utils ---------- */
-function fmtRp(n){
-  n = Number(n)||0;
-  return 'Rp ' + n.toLocaleString('id-ID');
-}
+/* ---------- UTILS ---------- */
+function fmtRp(n){ return 'Rp ' + (Number(n)||0).toLocaleString('id-ID'); }
 function toast(msg, isErr){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show' + (isErr ? ' err' : '');
-  setTimeout(()=> t.className = 'toast', 2400);
+  setTimeout(()=> t.className = 'toast', 2800);
 }
 function statusClass(s){ return String(s).replace(/\s+/g,''); }
 
-/* ---------- auth ---------- */
+/* ---------- AUTH ---------- */
 function doLogin(){
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
   const errEl = document.getElementById('loginError');
   errEl.textContent = '';
-  if (!u || !p){ errEl.textContent = 'Isi username dan password.'; return; }
+  if (!u || !p){ errEl.textContent = 'Masukkan username dan password.'; return; }
   callBackend('login', [u, p], res => {
     if (!res.ok){ errEl.textContent = res.message; return; }
     CURRENT_USER = res.user;
     enterApp();
-  }, err => { errEl.textContent = 'Gagal terhubung ke server.'; console.error(err); });
+  }, err => { errEl.textContent = 'Gagal terhubung ke backend.'; });
 }
 function doLogout(){
   CURRENT_USER = null;
@@ -677,14 +660,14 @@ function enterApp(){
   document.getElementById('setFullName').textContent = CURRENT_USER.fullName;
   document.getElementById('setRole').textContent = CURRENT_USER.role;
 
-  if (CURRENT_USER.role !== 'admin'){
-    document.querySelector('.nav button[data-page="master"]').style.display = 'none';
-  }
+  const masterNav = document.querySelector('.nav button[data-page="master"]');
+  if (masterNav) masterNav.style.display = (CURRENT_USER.role === 'admin') ? 'flex' : 'none';
+
   loadAll();
 }
 
-/* ---------- navigation ---------- */
-document.getElementById('navList').addEventListener('click', e=>{
+/* ---------- NAVIGATION ---------- */
+document.getElementById('navList').addEventListener('click', e => {
   const btn = e.target.closest('button[data-page]');
   if (!btn) return;
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
@@ -705,7 +688,7 @@ document.getElementById('navList').addEventListener('click', e=>{
   if (page === 'reports') renderReportTable();
 });
 
-/* ---------- data loading ---------- */
+/* ---------- DATA LOADING ---------- */
 function loadAll(){
   callBackend('getCAList', [CURRENT_USER.username, CURRENT_USER.role], caList => {
     STATE.caList = caList;
@@ -723,7 +706,7 @@ function loadAll(){
   }
 }
 
-/* ---------- dashboard ---------- */
+/* ---------- DASHBOARD ---------- */
 function renderDashboard(){
   callBackend('getDashboardData', [CURRENT_USER.username, CURRENT_USER.role], d => {
     document.getElementById('statFunds').textContent = fmtRp(d.totalFunds);
@@ -733,8 +716,8 @@ function renderDashboard(){
     const tbody = document.getElementById('recentSettleBody');
     tbody.innerHTML = '';
     document.getElementById('recentSettleEmpty').style.display = d.recentSettlements.length ? 'none' : 'block';
-    d.recentSettlements.forEach(s=>{
-      tbody.innerHTML += `<tr><td>${s.siteId}</td><td>${s.projectId}</td><td class="num">${fmtRp(s.amount)}</td><td><span class="badge ${statusClass(s.status)}">${s.status}</span></td></tr>`;
+    d.recentSettlements.forEach(s => {
+      tbody.innerHTML += `<tr><td>${s.settlementId}</td><td>${s.siteId}</td><td>${s.projectId}</td><td class="num">${fmtRp(s.amount)}</td><td><span class="badge ${statusClass(s.status)}">${s.status}</span></td></tr>`;
     });
   });
   renderCaTable();
@@ -746,9 +729,9 @@ function renderCaTable(){
   tbody.innerHTML = '';
   const originals = STATE.caList.filter(c=>c.type==='Original');
   let shown = 0;
-  originals.forEach(o=>{
+  originals.forEach(o => {
     const children = STATE.caList.filter(c=>c.type==='Additional' && c.parentCaId===o.caId);
-    const matches = (o.siteId+o.projectId+o.noCA).toLowerCase().includes(q);
+    const matches = (o.siteId+o.projectId+o.noCA+o.teamName).toLowerCase().includes(q);
     if (q && !matches) return;
     shown++;
     tbody.innerHTML += caRow(o, false);
@@ -756,6 +739,7 @@ function renderCaTable(){
   });
   document.getElementById('caTableEmpty').style.display = shown ? 'none' : 'block';
 }
+
 function caRow(c, isChild){
   return `<tr class="${isChild?'additional-row':''}">
     <td>${isChild?'&#8627; ':''}${c.siteId}</td>
@@ -775,13 +759,13 @@ function renderDonut(breakdown){
   const donut = document.getElementById('donutEl');
   const legend = document.getElementById('legendEl');
   if (!total){
-    donut.style.background = '#EDEFF3';
+    donut.style.background = 'var(--border)';
     legend.innerHTML = '<div class="empty">Belum ada pengeluaran.</div>';
     return;
   }
   let acc = 0;
   const stops = [];
-  Object.keys(breakdown).forEach(cat=>{
+  Object.keys(breakdown).forEach(cat => {
     const val = breakdown[cat];
     if (!val) return;
     const start = acc / total * 360;
@@ -790,14 +774,8 @@ function renderDonut(breakdown){
     stops.push(`${CATEGORY_COLORS[cat]} ${start}deg ${end}deg`);
   });
   donut.style.background = `conic-gradient(${stops.join(',')})`;
-  donut.style.position = 'relative';
-  donut.innerHTML = '';
-  const hole = document.createElement('div');
-  hole.style.cssText = 'position:absolute;inset:26px;background:#fff;border-radius:50%;';
-  donut.appendChild(hole);
-
   legend.innerHTML = '';
-  Object.keys(breakdown).forEach(cat=>{
+  Object.keys(breakdown).forEach(cat => {
     const val = breakdown[cat];
     if (!val) return;
     const pct = Math.round(val/total*100);
@@ -808,7 +786,7 @@ function renderDonut(breakdown){
   });
 }
 
-/* ---------- master data ---------- */
+/* ---------- MASTER CA & USERS ---------- */
 function switchMasterTab(tab){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
   document.getElementById('masterTab-ca').style.display = tab==='ca' ? 'block':'none';
@@ -837,13 +815,11 @@ function submitCA(){
     status: document.getElementById('mStatus').value
   };
   if (!payload.siteId || !payload.projectId){ toast('Site ID dan Project ID wajib diisi.', true); return; }
-  callBackend('createCA', [payload, CURRENT_USER.username], res=>{
+  callBackend('createCA', [payload, CURRENT_USER.username], res => {
     if (!res.ok){ toast(res.message||'Gagal menyimpan.', true); return; }
-    toast('CA berhasil disimpan: ' + res.caId);
+    toast('CA baru berhasil dibuat: ' + res.caId);
     ['mSiteId','mSiteName','mProjectId','mNoCA','mTeam','mPic'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('mMaterial').value = 0;
-    document.getElementById('mJasa').value = 0;
-    document.getElementById('mMob').value = 0;
+    document.getElementById('mMaterial').value = 0; document.getElementById('mJasa').value = 0; document.getElementById('mMob').value = 0;
     loadAll();
   });
 }
@@ -851,23 +827,27 @@ function renderMasterCaTable(){
   const q = (document.getElementById('masterSearch').value || '').toLowerCase();
   const tbody = document.getElementById('masterCaTableBody');
   tbody.innerHTML = '';
-  STATE.caList.filter(c => (c.caId+c.siteId+c.projectId+c.pic).toLowerCase().includes(q)).forEach(c=>{
-    const canClose = CURRENT_USER.role === 'admin' && c.status === 'Settled';
-    const action = canClose
-      ? `<button class="btn sm" onclick="closeCA('${c.caId}')">Tutup CA</button>`
-      : '<span class="muted">-</span>';
+  STATE.caList.filter(c => (c.caId+c.siteId+c.projectId+c.pic).toLowerCase().includes(q)).forEach(c => {
+    let actionBtn = '<span class="muted">-</span>';
+    if (CURRENT_USER.role === 'admin'){
+      if (c.status === 'Active'){
+        actionBtn = `<button class="btn sm" onclick="changeCaStatus('${c.caId}','Settled')">Mark Settled</button>`;
+      } else if (c.status === 'Settled'){
+        actionBtn = `<button class="btn sm danger" onclick="changeCaStatus('${c.caId}','Closed')">Close CA</button>`;
+      }
+    }
     tbody.innerHTML += `<tr>
       <td>${c.caId}</td><td>${c.type}</td><td>${c.siteId}</td><td>${c.projectId}</td>
       <td class="num">${fmtRp(c.budgetTotal)}</td><td>${c.pic||'-'}</td>
       <td><span class="badge ${statusClass(c.status)}">${c.status}</span></td>
-      <td>${action}</td>
+      <td>${actionBtn}</td>
     </tr>`;
   });
 }
-function closeCA(caId){
-  callBackend('closeCA', [caId, CURRENT_USER.username], res=>{
-    if (!res.ok){ toast(res.message||'Gagal menutup CA.', true); return; }
-    toast('CA ditutup: ' + caId);
+function changeCaStatus(caId, newStatus){
+  callBackend('setCaStatus', [caId, newStatus, CURRENT_USER.username], res => {
+    if (!res.ok){ toast(res.message||'Gagal update status.', true); return; }
+    toast(`CA ${caId} diubah ke ${newStatus}`);
     loadAll();
   });
 }
@@ -879,9 +859,9 @@ function submitUser(){
     role: document.getElementById('uRole').value
   };
   if (!payload.username || !payload.password){ toast('Username & password wajib diisi.', true); return; }
-  callBackend('createUser', [payload], res=>{
+  callBackend('createUser', [payload], res => {
     if (!res.ok){ toast(res.message||'Gagal.', true); return; }
-    toast('User berhasil ditambahkan.');
+    toast('User baru berhasil ditambahkan.');
     ['uUsername','uPassword','uFullName'].forEach(id=>document.getElementById(id).value='');
     callBackend('getUsers', [], list=>{ STATE.users=list; renderUsersTable(); });
   });
@@ -891,7 +871,7 @@ function renderUsersTable(){
   tbody.innerHTML = STATE.users.map(u=>`<tr><td>${u.username}</td><td>${u.fullName}</td><td>${u.role}</td><td>${u.active?'Active':'Nonaktif'}</td></tr>`).join('');
 }
 
-/* ---------- expense entry ---------- */
+/* ---------- EXPENSE ENTRY ---------- */
 function populateCaDropdowns(){
   const opts = STATE.caList.map(c=>`<option value="${c.caId}">${c.caId} — ${c.siteId} (${c.type})</option>`).join('');
   document.getElementById('eCaId').innerHTML = opts;
@@ -905,10 +885,10 @@ function renderExpenseList(){
   const tbody = document.getElementById('expenseTableBody');
   const budgetPanel = document.getElementById('expenseBudgetPanel');
   if (!caId){ tbody.innerHTML=''; document.getElementById('expenseTableEmpty').style.display='block'; budgetPanel.style.display='none'; return; }
-  callBackend('getExpenses', [caId], list=>{
+  callBackend('getExpenses', [caId], list => {
     tbody.innerHTML = '';
     document.getElementById('expenseTableEmpty').style.display = list.length ? 'none' : 'block';
-    list.forEach(e=>{
+    list.forEach(e => {
       tbody.innerHTML += `<tr><td>${e.date}</td><td>${e.category}</td><td>${e.description}</td><td class="num">${fmtRp(e.amount)}</td><td>${e.inputBy}</td></tr>`;
     });
     const ca = STATE.caList.find(c=>c.caId===caId);
@@ -917,14 +897,14 @@ function renderExpenseList(){
       document.getElementById('expenseCaLabel').textContent = ca.siteId + ' (' + ca.caId + ')';
       const cats = [['Material (Local)', ca.budgetMaterial],['Services (Jasa)', ca.budgetJasa],['Mob/Demob', ca.budgetMobDemob]];
       const realized = {};
-      list.forEach(e=> realized[e.category] = (realized[e.category]||0) + e.amount);
-      document.getElementById('expenseBudgetBars').innerHTML = cats.map(([cat,budget])=>{
+      list.forEach(e => realized[e.category] = (realized[e.category]||0) + Number(e.amount));
+      document.getElementById('expenseBudgetBars').innerHTML = cats.map(([cat,budget]) => {
         const used = realized[cat]||0;
         const pct = budget>0 ? Math.min(100, Math.round(used/budget*100)) : (used>0?100:0);
         const over = used > budget;
         return `<div style="margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;font-size:12.5px;">
-            <span>${cat}</span><span class="${over?'':''}" style="color:${over?'#D64550':'#647089'}">${fmtRp(used)} / ${fmtRp(budget)}</span>
+            <span>${cat}</span><span style="color:${over?'var(--red)':'var(--text-soft)'};font-weight:600;">${fmtRp(used)} / ${fmtRp(budget)}</span>
           </div>
           <div class="progress-bar ${over?'over':''}"><div style="width:${pct}%"></div></div>
         </div>`;
@@ -940,10 +920,10 @@ function submitExpense(){
     amount: document.getElementById('eAmount').value,
     description: document.getElementById('eDesc').value.trim()
   };
-  if (!payload.caId || !payload.amount){ toast('CA dan jumlah wajib diisi.', true); return; }
-  callBackend('addExpense', [payload, CURRENT_USER.username], res=>{
-    if (!res.ok){ toast('Gagal menyimpan pengeluaran.', true); return; }
-    toast('Pengeluaran tersimpan.');
+  if (!payload.caId || !payload.amount){ toast('Pilih CA dan masukkan jumlah pengeluaran.', true); return; }
+  callBackend('addExpense', [payload, CURRENT_USER.username], res => {
+    if (!res.ok){ toast('Gagal menyimpan.', true); return; }
+    toast('Pengeluaran berhasil dicatat.');
     document.getElementById('eAmount').value = '';
     document.getElementById('eDesc').value = '';
     renderExpenseList();
@@ -951,23 +931,23 @@ function submitExpense(){
   });
 }
 
-/* ---------- settlement ---------- */
-let selectedFile = null;
+/* ---------- SETTLEMENT ---------- */
 function handleFileSelect(files){
   if (!files || !files.length) return;
   const f = files[0];
+  if (f.size > 10 * 1024 * 1024){ toast('Ukuran file maksimal 10 MB.', true); return; }
   selectedFile = f;
   const reader = new FileReader();
   reader.onload = () => {
     selectedFile.base64 = reader.result;
     const preview = document.getElementById('filePreview');
     preview.style.display = 'block';
-    preview.textContent = '✓ ' + f.name + ' siap diupload';
+    preview.textContent = '✓ ' + f.name + ' (' + Math.round(f.size/1024) + ' KB)';
   };
   reader.readAsDataURL(f);
 }
-['dragover','dragleave','drop'].forEach(evt=>{
-  document.getElementById('uploadZone').addEventListener(evt, e=>{
+['dragover','dragleave','drop'].forEach(evt => {
+  document.getElementById('uploadZone').addEventListener(evt, e => {
     e.preventDefault();
     document.getElementById('uploadZone').classList.toggle('drag', evt==='dragover');
     if (evt==='drop') handleFileSelect(e.dataTransfer.files);
@@ -977,12 +957,10 @@ function caSettlementSummary(caId){
   const ca = STATE.caList.find(c=>c.caId===caId);
   if (!ca) return null;
   const related = STATE.settlements.filter(s=>s.caId===caId);
-  const approved = related.filter(s=>s.status==='Approved').reduce((s,x)=>s+x.amount,0);
-  const pending = related.filter(s=>s.status==='Pending Review').reduce((s,x)=>s+x.amount,0);
-  // Sisa budget harus memperhitungkan settlement yang masih Pending Review juga,
-  // supaya beberapa settlement pending tidak bisa lolos cek individual padahal totalnya sudah melebihi budget.
-  const remaining = ca.budgetTotal - (approved + pending);
-  return { budgetTotal: ca.budgetTotal, approved, pending, remaining };
+  const approved = related.filter(s=>s.status==='Approved').reduce((s,x)=>s+Number(x.amount||0),0);
+  const pending = related.filter(s=>s.status==='Pending Review').reduce((s,x)=>s+Number(x.amount||0),0);
+  const remaining = Number(ca.budgetTotal) - (approved + pending);
+  return { budgetTotal: Number(ca.budgetTotal), approved, pending, remaining };
 }
 function renderSettlementBudgetInfo(){
   const caId = document.getElementById('sCaId').value;
@@ -990,26 +968,27 @@ function renderSettlementBudgetInfo(){
   const sum = caSettlementSummary(caId);
   if (!sum){ box.style.display='none'; return; }
   box.style.display = 'block';
-  box.innerHTML = `Budget: <b>${fmtRp(sum.budgetTotal)}</b> &middot; Sudah disettle (Approved): <b>${fmtRp(sum.approved)}</b>`
-    + (sum.pending ? ` &middot; Menunggu review: <b>${fmtRp(sum.pending)}</b>` : '')
-    + ` &middot; Sisa: <b style="color:${sum.remaining<=0?'#D64550':'#0B7568'}">${fmtRp(sum.remaining)}</b>`;
+  box.innerHTML = `Budget CA: <b>${fmtRp(sum.budgetTotal)}</b> &middot; Disetujui: <b>${fmtRp(sum.approved)}</b>`
+    + (sum.pending ? ` &middot; Menunggu Review: <b>${fmtRp(sum.pending)}</b>` : '')
+    + ` &middot; Sisa Plafon: <b style="color:${sum.remaining<=0?'var(--red)':'var(--teal)'}">${fmtRp(sum.remaining)}</b>`;
 }
 function submitSettlement(){
   const payload = {
     caId: document.getElementById('sCaId').value,
     amount: document.getElementById('sAmount').value,
     notes: document.getElementById('sNotes').value.trim(),
+    date: new Date().toISOString().slice(0,10),
     fileBase64: selectedFile ? selectedFile.base64 : null,
     fileName: selectedFile ? selectedFile.name : null,
     mimeType: selectedFile ? selectedFile.type : null
   };
-  if (!payload.caId || !payload.amount){ toast('CA dan jumlah wajib diisi.', true); return; }
+  if (!payload.caId || !payload.amount){ toast('Pilih CA dan masukkan nominal struk.', true); return; }
   const sum = caSettlementSummary(payload.caId);
   if (sum && Number(payload.amount) > sum.remaining){
-    toast(`Jumlah melebihi sisa budget (${fmtRp(sum.remaining)}).`, true); return;
+    toast(`Nominal melebihi sisa budget (${fmtRp(sum.remaining)}).`, true); return;
   }
-  callBackend('createSettlement', [payload, CURRENT_USER.username], res=>{
-    if (!res.ok){ toast('Gagal mengirim settlement.', true); return; }
+  callBackend('createSettlement', [payload, CURRENT_USER.username], res => {
+    if (!res.ok){ toast(res.message||'Gagal mengirim settlement.', true); return; }
     toast('Settlement terkirim: ' + res.settlementId);
     document.getElementById('sAmount').value=''; document.getElementById('sNotes').value='';
     selectedFile = null; document.getElementById('filePreview').style.display='none'; document.getElementById('sFile').value='';
@@ -1023,8 +1002,8 @@ function renderSettlementTable(){
   const list = STATE.settlements.filter(s => !filter || s.status === filter);
   document.getElementById('settleTableEmpty').style.display = list.length ? 'none' : 'block';
   document.getElementById('settleActionHead').style.display = CURRENT_USER.role==='admin' ? '' : 'none';
-  tbody.innerHTML = list.map(s=>{
-    const receipt = s.receiptLink ? `<a href="${s.receiptLink}" target="_blank">Lihat</a>` : '<span class="muted">-</span>';
+  tbody.innerHTML = list.map(s => {
+    const receipt = s.receiptLink && s.receiptLink !== '#' ? `<a href="${s.receiptLink}" target="_blank">Lihat Bukti</a>` : (s.receiptLink==='#'?'[Demo File]':'<span class="muted">-</span>');
     let actions = '<span class="muted">-</span>';
     if (CURRENT_USER.role === 'admin' && s.status === 'Pending Review'){
       actions = `<button class="btn sm teal" onclick="doReview('${s.settlementId}','Approved')">Approve</button>
@@ -1040,34 +1019,34 @@ function renderSettlementTable(){
   }).join('');
 }
 function doReview(id, decision){
-  callBackend('reviewSettlement', [id, decision, CURRENT_USER.username], res=>{
-    if (!res.ok){ toast('Gagal memproses.', true); return; }
-    toast('Settlement ' + decision.toLowerCase() + '.');
+  callBackend('reviewSettlement', [id, decision, CURRENT_USER.username], res => {
+    if (!res.ok){ toast(res.message||'Gagal memproses.', true); return; }
+    toast('Settlement berhasil di-' + decision.toLowerCase());
     callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => { STATE.settlements = list; renderSettlementTable(); loadAll(); });
   });
 }
 
-/* ---------- reports ---------- */
+/* ---------- REPORTS ---------- */
 function renderReportTable(){
   const tbody = document.getElementById('reportTableBody');
-  tbody.innerHTML = '<tr><td colspan="7" class="empty">Memuat...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="7" class="empty">Menghitung laporan realisasi...</td></tr>';
   const rows = [];
   let pending = STATE.caList.length;
-  if (!pending){ tbody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada data.</td></tr>'; return; }
-  STATE.caList.forEach(ca=>{
-    callBackend('getExpenses', [ca.caId], list=>{
-      const realized = list.reduce((s,e)=>s+e.amount,0);
+  if (!pending){ tbody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada data CA.</td></tr>'; return; }
+  STATE.caList.forEach(ca => {
+    callBackend('getExpenses', [ca.caId], list => {
+      const realized = list.reduce((s,e)=>s+Number(e.amount||0), 0);
       rows.push({ ca, realized });
       pending--;
       if (pending === 0){
         rows.sort((a,b)=> a.ca.caId.localeCompare(b.ca.caId));
-        tbody.innerHTML = rows.map(r=>{
-          const sisa = r.ca.budgetTotal - r.realized;
+        tbody.innerHTML = rows.map(r => {
+          const sisa = Number(r.ca.budgetTotal) - r.realized;
           return `<tr>
             <td>${r.ca.caId}</td><td>${r.ca.siteId}</td><td>${r.ca.projectId}</td>
             <td class="num">${fmtRp(r.ca.budgetTotal)}</td>
             <td class="num">${fmtRp(r.realized)}</td>
-            <td class="num" style="color:${sisa<0?'#D64550':'#0B7568'}">${fmtRp(sisa)}</td>
+            <td class="num" style="color:${sisa<0?'var(--red)':'var(--teal)'};font-weight:600;">${fmtRp(sisa)}</td>
             <td><span class="badge ${statusClass(r.ca.status)}">${r.ca.status}</span></td>
           </tr>`;
         }).join('');
@@ -1076,24 +1055,24 @@ function renderReportTable(){
   });
 }
 function exportCsv(){
-  const rows = [['CA ID','Site','Project','Budget','Status']];
-  STATE.caList.forEach(c=> rows.push([c.caId, c.siteId, c.projectId, c.budgetTotal, c.status]));
-  const csv = rows.map(r=>r.join(',')).join('\\n');
-  const blob = new Blob([csv], {type:'text/csv'});
+  const rows = [['CA ID','Site ID','Project ID','Budget Total','Status']];
+  STATE.caList.forEach(c => rows.push([`"${c.caId}"`, `"${c.siteId}"`, `"${c.projectId}"`, c.budgetTotal, `"${c.status}"`]));
+  const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'casys-report.csv';
+  a.download = `casys-report-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
 }
 
-/* ---------- settings ---------- */
+/* ---------- SETTINGS ---------- */
 function toggleDark(){
-  document.documentElement.classList.toggle('dark');
-  // Placeholder hook: extend with a full dark palette via CSS vars if needed.
-  toast('Dark mode ' + (document.documentElement.classList.contains('dark') ? 'aktif' : 'nonaktif') + ' (preview).');
+  const isDark = document.getElementById('darkToggle').checked;
+  document.documentElement.classList.toggle('dark', isDark);
+  toast('Mode ' + (isDark ? 'Gelap' : 'Terang') + ' diaktifkan.');
 }
 
-/* enter key on login */
+/* ENTER KEY LOGIN */
 document.getElementById('loginPass').addEventListener('keydown', e=>{ if (e.key==='Enter') doLogin(); });
 </script>
 </body>
