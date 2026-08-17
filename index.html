@@ -979,7 +979,9 @@ function caSettlementSummary(caId){
   const related = STATE.settlements.filter(s=>s.caId===caId);
   const approved = related.filter(s=>s.status==='Approved').reduce((s,x)=>s+x.amount,0);
   const pending = related.filter(s=>s.status==='Pending Review').reduce((s,x)=>s+x.amount,0);
-  const remaining = ca.budgetTotal - approved;
+  // Sisa budget harus memperhitungkan settlement yang masih Pending Review juga,
+  // supaya beberapa settlement pending tidak bisa lolos cek individual padahal totalnya sudah melebihi budget.
+  const remaining = ca.budgetTotal - (approved + pending);
   return { budgetTotal: ca.budgetTotal, approved, pending, remaining };
 }
 function renderSettlementBudgetInfo(){
