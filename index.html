@@ -5,195 +5,532 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CASYS - Cash Advance SYStem</title>
 <style>
-  :root{
-    --navy:#132A4E;
-    --navy-dark:#0D1F3C;
-    --teal:#0E9C8C;
-    --teal-light:#E4F5F2;
-    --amber:#E8A33D;
-    --amber-light:#FBF0DD;
-    --red:#D64550;
-    --red-light:#FBEAEC;
-    --slate:#5B6B84;
-    --bg:#F4F6FA;
-    --card:#FFFFFF;
-    --border:#E4E9F1;
-    --text:#1B2436;
-    --text-soft:#647089;
-    --radius:14px;
-    --shadow:0 1px 2px rgba(19,42,78,.04), 0 8px 24px -12px rgba(19,42,78,.12);
+  :root {
+    --navy: #132A4E;
+    --navy-dark: #0D1F3C;
+    --teal: #0E9C8C;
+    --teal-light: #E4F5F2;
+    --teal-hover: #0b7e71;
+    --amber: #E8A33D;
+    --amber-light: #FBF0DD;
+    --red: #D64550;
+    --red-light: #FBEAEC;
+    --slate: #5B6B84;
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --border: #E4E9F1;
+    --text: #1B2436;
+    --text-soft: #647089;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(19,42,78,.04), 0 8px 24px -12px rgba(19,42,78,.12);
   }
 
   html.dark {
-    --navy:#1E293B;
-    --navy-dark:#0F172A;
-    --teal:#14B8A6;
-    --teal-light:#134E4A;
-    --amber:#F59E0B;
-    --amber-light:#78350F;
-    --red:#EF4444;
-    --red-light:#7F1D1D;
-    --slate:#94A3B8;
-    --bg:#0F172A;
-    --card:#1E293B;
-    --border:#334155;
-    --text:#F8FAFC;
-    --text-soft:#94A3B8;
-    --shadow:0 4px 20px rgba(0,0,0,.4);
+    --navy: #1E293B;
+    --navy-dark: #0F172A;
+    --teal: #14B8A6;
+    --teal-light: #134E4A;
+    --teal-hover: #0d9488;
+    --amber: #F59E0B;
+    --amber-light: #78350F;
+    --red: #EF4444;
+    --red-light: #7F1D1D;
+    --slate: #94A3B8;
+    --bg: #0F172A;
+    --card: #1E293B;
+    --border: #334155;
+    --text: #F8FAFC;
+    --text-soft: #94A3B8;
+    --shadow: 0 4px 20px rgba(0,0,0,.4);
   }
 
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .2s, color .2s;}
-  ::selection{background:var(--teal-light);}
-  button{font-family:inherit;cursor:pointer;}
-  input,select,textarea{font-family:inherit;background:var(--card);color:var(--text);border:1px solid var(--border);}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .2s, color .2s;
+  }
+  ::selection { background: var(--teal-light); }
+  button { font-family: inherit; cursor: pointer; }
+  input, select, textarea {
+    font-family: inherit;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
 
-  /* ---------- Login ---------- */
-  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--navy-dark),var(--navy) 60%);padding:20px;}
-  .login-card{width:100%;max-width:380px;background:var(--card);border-radius:20px;padding:36px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
-  .login-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
-  .login-brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0B7568);}
-  .login-brand h1{font-size:20px;margin:0;color:var(--text);}
-  .login-brand span{display:block;font-size:11px;color:var(--text-soft);}
-  .field{margin-bottom:14px;}
-  .field label{display:block;font-size:12.5px;color:var(--text-soft);margin-bottom:6px;font-weight:600;}
-  .field input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;}
-  .field input:focus{border-color:var(--teal);}
-  .btn-primary{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;margin-top:8px;transition:opacity .15s;}
-  .btn-primary:hover{opacity:.9;}
-  .login-error{color:var(--red);font-size:12.5px;margin-top:10px;min-height:16px;}
-  .login-hint{margin-top:18px;font-size:11.5px;color:var(--text-soft);line-height:1.5;border-top:1px dashed var(--border);padding-top:14px;}
+  /* ---------- Spinner / Loading Component ---------- */
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.7s linear infinite;
+  }
+  .spinner-dark {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    border-top-color: var(--teal);
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
 
-  /* ---------- App shell ---------- */
-  #app{display:none;min-height:100vh;}
-  .layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
-  .sidebar{background:var(--navy);color:#cfd8e8;padding:22px 16px;display:flex;flex-direction:column;border-right:1px solid var(--border);}
-  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px;}
-  .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--teal),#0B7568);flex-shrink:0;}
-  .brand h1{font-size:17px;color:#fff;margin:0;}
-  .brand span{font-size:10.5px;color:#8fa0bd;}
-  .nav{list-style:none;padding:0;margin:0;flex:1;}
-  .nav li{margin-bottom:4px;}
-  .nav button{width:100%;text-align:left;background:none;border:none;color:#B7C3D9;padding:10px 12px;border-radius:9px;font-size:13.5px;display:flex;align-items:center;gap:10px;transition:.15s;}
-  .nav button:hover{background:rgba(255,255,255,.08);color:#fff;}
-  .nav button.active{background:var(--teal);color:#fff;font-weight:600;}
-  .nav .icon{width:16px;text-align:center;font-size:14px;}
-  .sidebar-foot{border-top:1px solid rgba(255,255,255,.1);padding-top:14px;font-size:12.5px;}
-  .role-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;background:rgba(14,156,140,.25);color:#7CE0CE;margin-top:4px;}
-  .logout-btn{margin-top:12px;background:none;border:1px solid rgba(255,255,255,.2);color:#B7C3D9;width:100%;padding:8px;border-radius:8px;font-size:12px;}
-  .logout-btn:hover{color:#fff;border-color:rgba(255,255,255,.4);}
+  /* Global Loading Indicator Bar */
+  #globalLoader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), #3B82F6, var(--teal));
+    background-size: 200% 100%;
+    animation: loadingBar 1.2s ease-in-out infinite;
+    z-index: 9999;
+    display: none;
+  }
+  @keyframes loadingBar {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
 
-  .main{padding:26px 32px 60px;overflow-x:hidden;}
-  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
-  .topbar h2{font-size:22px;margin:0;}
-  .topbar .sub{color:var(--text-soft);font-size:13px;margin-top:2px;}
-  .user-chip{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);padding:6px 12px 6px 6px;border-radius:30px;box-shadow:var(--shadow);}
-  .avatar{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;}
-  .user-chip .name{font-size:13px;font-weight:600;}
-  .user-chip .rl{font-size:10.5px;color:var(--text-soft);text-transform:capitalize;}
+  /* ---------- Login Screen ---------- */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--navy-dark), var(--navy) 60%);
+    padding: 20px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
+    border: 1px solid var(--border);
+  }
+  .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .login-brand .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal), #0B7568);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .login-brand h1 {
+    font-size: 22px;
+    margin: 0;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .login-brand span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-soft);
+  }
+  .field { margin-bottom: 15px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .field input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus { border-color: var(--teal); }
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: background .15s, opacity .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--teal-hover); }
+  .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+  .login-error {
+    color: var(--red);
+    font-size: 12.5px;
+    margin-top: 12px;
+    min-height: 16px;
+    text-align: center;
+  }
+  .login-info {
+    margin-top: 20px;
+    font-size: 11.5px;
+    color: var(--text-soft);
+    line-height: 1.5;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    text-align: center;
+  }
 
-  .grid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
-  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;}
-  .stat-card .ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
-  .stat-card .lbl{font-size:12.5px;color:var(--text-soft);}
-  .stat-card .val{font-size:20px;font-weight:700;margin-top:2px;}
-  .ic.funds{background:var(--teal-light);color:var(--teal);}
-  .ic.sites{background:#E7ECFB;color:#3A57C4;}
-  .ic.pending{background:var(--amber-light);color:var(--amber);}
+  /* ---------- App Layout ---------- */
+  #app { display: none; min-height: 100vh; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--navy);
+    color: #cfd8e8;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 22px;
+  }
+  .brand .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), #0B7568);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 18px; color: #fff; margin: 0; }
+  .brand span { font-size: 10.5px; color: #8fa0bd; }
+  .nav { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .nav li { margin-bottom: 4px; }
+  .nav button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #B7C3D9;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: .15s;
+  }
+  .nav button:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav button.active { background: var(--teal); color: #fff; font-weight: 600; }
+  .nav .icon { width: 18px; text-align: center; font-size: 14px; }
+  .sidebar-foot {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 14px;
+    font-size: 12.5px;
+  }
+  .role-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    background: rgba(14,156,140,.25);
+    color: #7CE0CE;
+    margin-top: 4px;
+  }
+  .logout-btn {
+    margin-top: 12px;
+    background: none;
+    border: 1px solid rgba(255,255,255,.2);
+    color: #B7C3D9;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    transition: .15s;
+  }
+  .logout-btn:hover { color: #fff; border-color: rgba(255,255,255,.4); background: rgba(255,255,255,0.05); }
 
-  .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px;}
-  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap;}
-  .panel-head h3{margin:0;font-size:15.5px;}
-  .grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;}
+  .main { padding: 26px 32px 60px; overflow-x: hidden; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar h2 { font-size: 22px; margin: 0; }
+  .topbar .sub { color: var(--text-soft); font-size: 13px; margin-top: 2px; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 12px 6px 6px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .user-chip .name { font-size: 13px; font-weight: 600; }
+  .user-chip .rl { font-size: 10.5px; color: var(--text-soft); text-transform: uppercase; }
 
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  thead th{text-align:left;color:var(--text-soft);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border);padding:10px;white-space:nowrap;}
-  tbody td{padding:10px;border-bottom:1px solid var(--border);white-space:nowrap;}
-  tbody tr.additional-row td:first-child{padding-left:26px;color:var(--text-soft);}
-  tbody tr:hover{background:rgba(0,0,0,.02);}
-  html.dark tbody tr:hover{background:rgba(255,255,255,.02);}
-  .num{text-align:right;font-variant-numeric:tabular-nums;}
+  /* Dashboard Widgets */
+  .grid-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .stat-card .ic {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stat-card .lbl { font-size: 12.5px; color: var(--text-soft); }
+  .stat-card .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .ic.funds { background: var(--teal-light); color: var(--teal); }
+  .ic.sites { background: #E7ECFB; color: #3A57C4; }
+  .ic.pending { background: var(--amber-light); color: var(--amber); }
 
-  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
-  .badge.Draft{background:var(--amber-light);color:var(--amber);}
-  .badge.Active{background:var(--teal-light);color:var(--teal);}
-  .badge.Settled{background:#E7ECFB;color:#3A57C4;}
-  .badge.Closed{background:#EDEFF3;color:#5B6B84;}
-  .badge.PendingReview{background:var(--amber-light);color:var(--amber);}
-  .badge.Approved{background:var(--teal-light);color:var(--teal);}
-  .badge.Rejected{background:var(--red-light);color:var(--red);}
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .panel-head h3 { margin: 0; font-size: 15.5px; }
+  .grid-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
 
-  .empty{color:var(--text-soft);font-size:13px;padding:24px 4px;text-align:center;}
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left;
+    color: var(--text-soft);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    border-bottom: 1px solid var(--border);
+    padding: 10px;
+    white-space: nowrap;
+  }
+  tbody td { padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tbody tr.additional-row td:first-child { padding-left: 26px; color: var(--text-soft); }
+  tbody tr:hover { background: rgba(0,0,0,.02); }
+  html.dark tbody tr:hover { background: rgba(255,255,255,.02); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-  /* donut chart */
-  .donut-wrap{display:flex;align-items:center;gap:22px;}
-  .donut{width:140px;height:140px;border-radius:50%;flex-shrink:0;position:relative;}
-  .donut .hole{position:absolute;inset:24px;background:var(--card);border-radius:50%;}
-  .legend{flex:1;}
-  .legend-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:12.5px;}
-  .legend-row:last-child{border-bottom:none;}
-  .legend-left{display:flex;align-items:center;gap:8px;}
-  .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
-  .legend-amt{font-weight:700;}
-  .legend-pct{color:var(--text-soft);font-size:11px;margin-left:5px;}
+  /* Badges */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .badge.Draft { background: var(--amber-light); color: var(--amber); }
+  .badge.Active { background: var(--teal-light); color: var(--teal); }
+  .badge.Settled { background: #E7ECFB; color: #3A57C4; }
+  .badge.Closed { background: #EDEFF3; color: #5B6B84; }
+  .badge.PendingReview { background: var(--amber-light); color: var(--amber); }
+  .badge.Approved { background: var(--teal-light); color: var(--teal); }
+  .badge.Rejected { background: var(--red-light); color: var(--red); }
 
-  .btn{padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;}
-  .btn:hover{background:rgba(0,0,0,.04);}
-  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
-  .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal);}
-  .btn.teal:hover{opacity:.9;}
-  .btn.sm{padding:5px 10px;font-size:12px;}
-  .btn.danger{background:var(--red);color:#fff;border-color:var(--red);}
+  .empty { color: var(--text-soft); font-size: 13px; padding: 24px 4px; text-align: center; }
 
-  .search-input{padding:8px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;width:220px;}
-  select.filter{padding:8px 10px;border:1px solid var(--border);border-radius:9px;font-size:13px;}
+  /* Donut chart */
+  .donut-wrap { display: flex; align-items: center; gap: 22px; }
+  .donut { width: 140px; height: 140px; border-radius: 50%; flex-shrink: 0; position: relative; }
+  .donut .hole { position: absolute; inset: 24px; background: var(--card); border-radius: 50%; }
+  .legend { flex: 1; }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12.5px;
+  }
+  .legend-row:last-child { border-bottom: none; }
+  .legend-left { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-amt { font-weight: 700; }
+  .legend-pct { color: var(--text-soft); font-size: 11px; margin-left: 5px; }
 
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .form-grid .full{grid-column:1/-1;}
-  .form-field label{display:block;font-size:12px;font-weight:600;color:var(--text-soft);margin-bottom:5px;}
-  .form-field input, .form-field select, .form-field textarea{width:100%;padding:9px 11px;border-radius:9px;font-size:13.5px;outline:none;}
-  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{border-color:var(--teal);}
-  .form-actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;}
+  /* Buttons & Controls */
+  .btn {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: .15s;
+  }
+  .btn:hover:not(:disabled) { background: rgba(0,0,0,.04); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn.teal:hover:not(:disabled) { background: var(--teal-hover); }
+  .btn.sm { padding: 5px 10px; font-size: 12px; }
+  .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn.danger:hover:not(:disabled) { opacity: 0.9; }
 
-  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;}
-  .tab-btn{padding:9px 14px;background:none;border:none;font-size:13px;font-weight:600;color:var(--text-soft);border-bottom:2px solid transparent;}
-  .tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
+  .search-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px; width: 220px; }
+  select.filter { padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px; }
 
-  .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;color:var(--text-soft);font-size:13px;cursor:pointer;transition:.15s;}
-  .upload-zone:hover, .upload-zone.drag{border-color:var(--teal);background:var(--teal-light);}
-  .upload-zone .up-ic{font-size:26px;margin-bottom:6px;}
-  .file-preview{margin-top:10px;font-size:12.5px;color:var(--teal);font-weight:600;display:none;}
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .full { grid-column: 1/-1; }
+  .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-soft); margin-bottom: 5px; }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--teal); }
+  .form-actions { margin-top: 16px; display: flex; gap: 10px; justify-content: flex-end; }
 
-  .toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:999;}
-  .toast.show{opacity:1;transform:translateY(0);}
-  .toast.err{background:var(--red);}
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .tab-btn {
+    padding: 9px 14px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
 
-  .progress-bar{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-top:6px;}
-  .progress-bar > div{height:100%;background:var(--teal);}
-  .progress-bar.over > div{background:var(--red);}
-  .muted{color:var(--text-soft);}
-  .link-cell a{color:var(--teal);font-weight:600;text-decoration:none;}
-  .link-cell a:hover{text-decoration:underline;}
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--teal); background: var(--teal-light); }
+  .upload-zone .up-ic { font-size: 26px; margin-bottom: 6px; }
+  .file-preview { margin-top: 10px; font-size: 12.5px; color: var(--teal); font-weight: 600; display: none; }
 
-  @media (max-width:900px){
-    .layout{grid-template-columns:1fr;}
-    .sidebar{padding:12px;flex-direction:row;overflow-x:auto;}
-    .brand{padding:0 10px 0 0;}
-    .sidebar-foot{display:none;}
-    .grid-stats{grid-template-columns:1fr;}
-    .grid-2{grid-template-columns:1fr;}
-    .form-grid{grid-template-columns:1fr;}
-    .main{padding:18px;}
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .25s;
+    pointer-events: none;
+    z-index: 99999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.err { background: var(--red); }
+
+  .progress-bar { height: 6px; border-radius: 6px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .progress-bar > div { height: 100%; background: var(--teal); }
+  .progress-bar.over > div { background: var(--red); }
+  .muted { color: var(--text-soft); }
+  .link-cell a { color: var(--teal); font-weight: 600; text-decoration: none; }
+  .link-cell a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { padding: 12px; flex-direction: row; overflow-x: auto; }
+    .brand { padding: 0 10px 0 0; }
+    .sidebar-foot { display: none; }
+    .grid-stats { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .main { padding: 18px; }
   }
 </style>
 </head>
 <body>
 
+<div id="globalLoader"></div>
+
 <!-- ===================== LOGIN ===================== -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-brand">
-      <div class="logo"></div>
+      <div class="logo">C</div>
       <div>
         <h1>CASYS</h1>
         <span>Cash Advance SYStem</span>
@@ -201,15 +538,19 @@
     </div>
     <div class="field">
       <label>Username</label>
-      <input id="loginUser" type="text" placeholder="mis. admin" autocomplete="username" />
+      <input id="loginUser" type="text" placeholder="Masukkan username" autocomplete="username" />
     </div>
     <div class="field">
       <label>Password</label>
       <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" />
     </div>
-    <button class="btn-primary" onclick="doLogin()">Masuk</button>
+    <button class="btn-primary" id="loginBtn" onclick="doLogin()">
+      <span id="loginBtnText">Masuk ke Sistem</span>
+    </button>
     <div class="login-error" id="loginError"></div>
-    <div class="login-hint" id="loginHint">Mode Demo: <b>admin</b> / <b>admin123</b> atau <b>pm1</b> / <b>pm123</b>.</div>
+    <div class="login-info">
+      Tersambung langsung ke database Google Sheets.
+    </div>
   </div>
 </div>
 
@@ -218,12 +559,12 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <div class="logo"></div>
+        <div class="logo">C</div>
         <div><h1>CASYS</h1><span>Cash Advance SYStem</span></div>
       </div>
       <ul class="nav" id="navList">
         <li><button data-page="dashboard" class="active"><span class="icon">&#9632;</span> Dashboard</button></li>
-        <li><button data-page="master"><span class="icon">&#128193;</span> Master Data</button></li>
+        <li><button data-page="master" id="navMaster" style="display:none;"><span class="icon">&#128193;</span> Master Data</button></li>
         <li><button data-page="expense"><span class="icon">&#128221;</span> Expense Entry</button></li>
         <li><button data-page="settlement"><span class="icon">&#128179;</span> Settlement</button></li>
         <li><button data-page="reports"><span class="icon">&#128202;</span> Reports</button></li>
@@ -242,11 +583,14 @@
           <h2 id="pageTitle">Dashboard</h2>
           <div class="sub" id="pageSub">Ringkasan dana CA dan settlement</div>
         </div>
-        <div class="user-chip">
-          <div class="avatar" id="topAvatar">A</div>
-          <div>
-            <div class="name" id="topName">-</div>
-            <div class="rl" id="topRole">-</div>
+        <div class="topbar-right">
+          <button class="btn sm" onclick="loadAll()" title="Refresh data dari Google Sheets">&#8635; Refresh Data</button>
+          <div class="user-chip">
+            <div class="avatar" id="topAvatar">A</div>
+            <div>
+              <div class="name" id="topName">-</div>
+              <div class="rl" id="topRole">-</div>
+            </div>
           </div>
         </div>
       </div>
@@ -270,7 +614,7 @@
                 <thead><tr><th>Site</th><th>Project</th><th>No. CA</th><th>Team</th><th class="num">Material</th><th class="num">Jasa</th><th class="num">Mob/Demob</th><th class="num">Total</th><th>Status</th></tr></thead>
                 <tbody id="caTableBody"></tbody>
               </table>
-              <div class="empty" id="caTableEmpty" style="display:none;">Belum ada data CA.</div>
+              <div class="empty" id="caTableEmpty" style="display:none;">Belum ada data CA di Google Sheets.</div>
             </div>
           </div>
 
@@ -290,7 +634,7 @@
               <thead><tr><th>ID</th><th>Site</th><th>Project</th><th class="num">Amount</th><th>Status</th></tr></thead>
               <tbody id="recentSettleBody"></tbody>
             </table>
-            <div class="empty" id="recentSettleEmpty" style="display:none;">Belum ada settlement.</div>
+            <div class="empty" id="recentSettleEmpty" style="display:none;">Belum ada settlement di Google Sheets.</div>
           </div>
         </div>
       </section>
@@ -312,20 +656,24 @@
               <div class="form-field" id="parentWrap" style="display:none;"><label>Original CA (parent)</label>
                 <select id="mParent"></select>
               </div>
-              <div class="form-field"><label>Site ID</label><input id="mSiteId" placeholder="mis. UPD155" /></div>
+              <div class="form-field"><label>Site ID *</label><input id="mSiteId" placeholder="mis. UPD155" /></div>
               <div class="form-field"><label>Site Name</label><input id="mSiteName" placeholder="Nama site" /></div>
-              <div class="form-field"><label>Project ID</label><input id="mProjectId" placeholder="mis. PROJ-101" /></div>
-              <div class="form-field"><label>No. CA</label><input id="mNoCA" placeholder="Nomor CA" /></div>
+              <div class="form-field"><label>Project ID *</label><input id="mProjectId" placeholder="mis. PROJ-101" /></div>
+              <div class="form-field"><label>No. CA</label><input id="mNoCA" placeholder="mis. CA/001/2026" /></div>
               <div class="form-field"><label>Team Name</label><input id="mTeam" placeholder="Nama tim" /></div>
-              <div class="form-field"><label>PIC (username PM)</label><input id="mPic" placeholder="mis. pm1" /></div>
+              <div class="form-field"><label>PIC (Project Manager)</label>
+                <select id="mPic"><option value="">Pilih PIC...</option></select>
+              </div>
               <div class="form-field"><label>Budget Material (Local)</label><input id="mMaterial" type="number" value="0" /></div>
               <div class="form-field"><label>Budget Services (Jasa)</label><input id="mJasa" type="number" value="0" /></div>
               <div class="form-field"><label>Budget Mob/Demob</label><input id="mMob" type="number" value="0" /></div>
               <div class="form-field"><label>Status</label>
-                <select id="mStatus"><option>Draft</option><option>Active</option></select>
+                <select id="mStatus"><option>Draft</option><option selected>Active</option></select>
               </div>
             </div>
-            <div class="form-actions"><button class="btn teal" onclick="submitCA()">Simpan CA</button></div>
+            <div class="form-actions">
+              <button class="btn teal" id="btnSaveCA" onclick="submitCA()">Simpan CA ke Spreadsheet</button>
+            </div>
           </div>
 
           <div class="panel">
@@ -338,24 +686,31 @@
                 <thead><tr><th>CA ID</th><th>Type</th><th>Site</th><th>Project</th><th class="num">Total Budget</th><th>PIC</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody id="masterCaTableBody"></tbody>
               </table>
+              <div class="empty" id="masterCaTableEmpty" style="display:none;">Belum ada master CA di Google Sheets.</div>
             </div>
           </div>
         </div>
 
         <div id="masterTab-users" style="display:none;">
           <div class="panel">
-            <div class="panel-head"><h3>Tambah User</h3></div>
+            <div class="panel-head"><h3>Tambah User Baru</h3></div>
             <div class="form-grid">
-              <div class="form-field"><label>Username</label><input id="uUsername" placeholder="username" /></div>
-              <div class="form-field"><label>Password</label><input id="uPassword" type="text" placeholder="password" /></div>
+              <div class="form-field"><label>Username *</label><input id="uUsername" placeholder="username" /></div>
+              <div class="form-field"><label>Password *</label><input id="uPassword" type="text" placeholder="password" /></div>
               <div class="form-field"><label>Nama Lengkap</label><input id="uFullName" placeholder="Nama Lengkap" /></div>
-              <div class="form-field"><label>Role</label><select id="uRole"><option value="pm">pm</option><option value="admin">admin</option></select></div>
+              <div class="form-field"><label>Role</label>
+                <select id="uRole"><option value="pm">Project Manager (pm)</option><option value="admin">Administrator (admin)</option></select>
+              </div>
             </div>
-            <div class="form-actions"><button class="btn teal" onclick="submitUser()">Simpan User</button></div>
+            <div class="form-actions">
+              <button class="btn teal" id="btnSaveUser" onclick="submitUser()">Simpan User</button>
+            </div>
           </div>
           <div class="panel">
-            <h3 style="margin-top:0;">Daftar User</h3>
-            <table><thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Status</th></tr></thead><tbody id="usersTableBody"></tbody></table>
+            <h3 style="margin-top:0;">Daftar User Sistem</h3>
+            <div style="overflow-x:auto;">
+              <table><thead><tr><th>Username</th><th>Nama Lengkap</th><th>Role</th><th>Status Akun</th></tr></thead><tbody id="usersTableBody"></tbody></table>
+            </div>
           </div>
         </div>
       </section>
@@ -363,17 +718,19 @@
       <!-- ---------- EXPENSE ENTRY ---------- -->
       <section id="page-expense" class="page" style="display:none;">
         <div class="panel">
-          <div class="panel-head"><h3>Catat Pengeluaran</h3></div>
+          <div class="panel-head"><h3>Catat Pengeluaran Lapangan</h3></div>
           <div class="form-grid">
-            <div class="form-field"><label>CA Target</label><select id="eCaId" onchange="renderExpenseList()"></select></div>
-            <div class="form-field"><label>Kategori</label>
+            <div class="form-field"><label>CA Target *</label><select id="eCaId" onchange="renderExpenseList()"></select></div>
+            <div class="form-field"><label>Kategori Pengeluaran</label>
               <select id="eCategory"><option>Material (Local)</option><option>Services (Jasa)</option><option>Mob/Demob</option><option>Other</option></select>
             </div>
             <div class="form-field"><label>Tanggal Pengeluaran</label><input id="eDate" type="date" /></div>
-            <div class="form-field"><label>Jumlah (Rp)</label><input id="eAmount" type="number" placeholder="0" /></div>
-            <div class="form-field full"><label>Keterangan / Item</label><input id="eDesc" placeholder="mis. Beli kabel UTP & konektor RJ45" /></div>
+            <div class="form-field"><label>Jumlah Pengeluaran (Rp) *</label><input id="eAmount" type="number" placeholder="0" /></div>
+            <div class="form-field full"><label>Keterangan / Item Pembelian</label><input id="eDesc" placeholder="mis. Beli kabel UTP, isolasi & konektor RJ45" /></div>
           </div>
-          <div class="form-actions"><button class="btn teal" onclick="submitExpense()">Simpan Pengeluaran</button></div>
+          <div class="form-actions">
+            <button class="btn teal" id="btnSaveExpense" onclick="submitExpense()">Simpan Pengeluaran</button>
+          </div>
         </div>
 
         <div class="panel" id="expenseBudgetPanel" style="display:none;">
@@ -385,7 +742,7 @@
           <h3 style="margin-top:0;">Riwayat Pengeluaran CA Ini</h3>
           <div style="overflow-x:auto;">
             <table><thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th class="num">Jumlah</th><th>Input Oleh</th></tr></thead><tbody id="expenseTableBody"></tbody></table>
-            <div class="empty" id="expenseTableEmpty" style="display:none;">Belum ada pengeluaran dicatat.</div>
+            <div class="empty" id="expenseTableEmpty" style="display:none;">Belum ada pengeluaran dicatat untuk CA ini.</div>
           </div>
         </div>
       </section>
@@ -393,14 +750,14 @@
       <!-- ---------- SETTLEMENT ---------- -->
       <section id="page-settlement" class="page" style="display:none;">
         <div class="panel">
-          <div class="panel-head"><h3>Ajukan Settlement (Klaim Struk)</h3></div>
+          <div class="panel-head"><h3>Ajukan Settlement (Klaim Struk / Nota)</h3></div>
           <div class="form-grid">
-            <div class="form-field"><label>Pilih CA</label><select id="sCaId" onchange="renderSettlementBudgetInfo()"></select></div>
-            <div class="form-field"><label>Jumlah Pengeluaran Struk (Rp)</label><input id="sAmount" type="number" placeholder="0" /></div>
+            <div class="form-field"><label>Pilih CA Target *</label><select id="sCaId" onchange="renderSettlementBudgetInfo()"></select></div>
+            <div class="form-field"><label>Jumlah Pengeluaran Struk (Rp) *</label><input id="sAmount" type="number" placeholder="0" /></div>
             <div class="form-field full" id="sBudgetInfo" style="display:none;font-size:12.5px;color:var(--text-soft);"></div>
             <div class="form-field full"><label>Catatan Settlement</label><input id="sNotes" placeholder="mis. Settlement final material site UPD155" /></div>
             <div class="form-field full">
-              <label>Lampiran Struk / Nota (Maks 10 MB)</label>
+              <label>Lampiran Struk / Nota (Upload ke Google Drive - Maks 10 MB)</label>
               <div class="upload-zone" id="uploadZone" onclick="document.getElementById('sFile').click()">
                 <div class="up-ic">&#9729;</div>
                 <div>Drag & drop struk atau klik untuk memilih file</div>
@@ -410,7 +767,9 @@
               <input type="file" id="sFile" accept="image/*,.pdf" style="display:none;" onchange="handleFileSelect(this.files)" />
             </div>
           </div>
-          <div class="form-actions"><button class="btn teal" onclick="submitSettlement()">Kirim Settlement</button></div>
+          <div class="form-actions">
+            <button class="btn teal" id="btnSaveSettlement" onclick="submitSettlement()">Kirim Settlement ke Backend</button>
+          </div>
         </div>
 
         <div class="panel">
@@ -425,10 +784,10 @@
           </div>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>ID</th><th>Site</th><th>Project</th><th class="num">Amount</th><th>Struk</th><th>Status</th><th id="settleActionHead">Aksi</th></tr></thead>
+              <thead><tr><th>ID</th><th>Site</th><th>Project</th><th class="num">Amount</th><th>Struk (Drive)</th><th>Status</th><th id="settleActionHead">Aksi Review</th></tr></thead>
               <tbody id="settleTableBody"></tbody>
             </table>
-            <div class="empty" id="settleTableEmpty" style="display:none;">Belum ada settlement.</div>
+            <div class="empty" id="settleTableEmpty" style="display:none;">Belum ada settlement di Google Sheets.</div>
           </div>
         </div>
       </section>
@@ -442,7 +801,7 @@
           </div>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>CA ID</th><th>Site</th><th>Project</th><th class="num">Budget</th><th class="num">Realisasi</th><th class="num">Sisa Budget</th><th>Status</th></tr></thead>
+              <thead><tr><th>CA ID</th><th>Site</th><th>Project</th><th class="num">Budget Total</th><th class="num">Realisasi Pengeluaran</th><th class="num">Sisa Plafon</th><th>Status</th></tr></thead>
               <tbody id="reportTableBody"></tbody>
             </table>
           </div>
@@ -454,7 +813,7 @@
         <div class="panel">
           <h3 style="margin-top:0;">Preferensi Tampilan</h3>
           <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;">
-            <input type="checkbox" id="darkToggle" onchange="toggleDark()" /> Dark Mode Aktif
+            <input type="checkbox" id="darkToggle" onchange="toggleDark()" /> Aktifkan Dark Mode
           </label>
         </div>
         <div class="panel">
@@ -477,12 +836,10 @@
 
 <script>
 /* =========================================================
-   CASYS FRONTEND LOGIC
+   CASYS FRONTEND LOGIC (100% GOOGLE APPS SCRIPT BACKEND)
 ========================================================= */
 
-// TEMPELKAN URL DEPLOY APPS SCRIPT ANDA DI SINI
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwkWFmk0Bv9kSCm5authuSjh5tVHlnNxY6k0Vsf94y9kPgatJNo_-TtRUSliONPnhnL/exec';
-const USE_BACKEND = GAS_URL && GAS_URL.indexOf('PASTE_') === -1;
 
 const CATEGORY_COLORS = {
   'Material (Local)': '#0E9C8C',
@@ -494,173 +851,145 @@ const CATEGORY_COLORS = {
 let CURRENT_USER = null;
 let STATE = { caList: [], settlements: [], users: [] };
 let selectedFile = null;
+let activeRequests = 0;
 
-/* ---------- IN-MEMORY DEMO FALLBACK (JIKA BACKEND BELUM DIPASANG) ---------- */
-const DEMO = {
-  users: [
-    { username: 'admin', password: 'admin123', fullName: 'Administrator', role: 'admin', active: true },
-    { username: 'pm1', password: 'pm123', fullName: 'Budi Project Manager', role: 'pm', active: true }
-  ],
-  ca: [
-    { caId:'CA0001', type:'Original', parentCaId:'', siteId:'SDR009', siteName:'Site Sudirman', projectId:'PROJ-101', noCA:'CA/001/2026', teamName:'Team Alpha', pic:'pm1', budgetMaterial:5360000, budgetJasa:7000000, budgetMobDemob:2000000, budgetTotal:14360000, status:'Active' },
-    { caId:'CA0002', type:'Original', parentCaId:'', siteId:'UPD155', siteName:'Site Kuningan', projectId:'PROJ-101', noCA:'CA/002/2026', teamName:'Team Beta', pic:'pm1', budgetMaterial:6860000, budgetJasa:7500000, budgetMobDemob:2000000, budgetTotal:16360000, status:'Active' }
-  ],
-  expenses: {
-    'CA0001': [
-      { expenseId:'EXP0001', caId:'CA0001', category:'Material (Local)', description:'Beli kabel & konektor', amount:2100000, date:'2026-08-02', inputBy:'pm1' },
-      { expenseId:'EXP0002', caId:'CA0001', category:'Services (Jasa)', description:'Biaya jasa teknisi', amount:3500000, date:'2026-08-04', inputBy:'pm1' }
-    ]
-  },
-  settlements: [
-    { settlementId:'STL0001', caId:'CA0001', siteId:'SDR009', projectId:'PROJ-101', amount:5600000, receiptLink:'#', status:'Approved', notes:'Settlement awal', submittedBy:'pm1' }
-  ]
-};
-
-/* ---------- BRIDGE NETWORK CALL ---------- */
-function callBackend(fnName, args, onSuccess, onError){
-  if (USE_BACKEND){
-    fetch(GAS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ fn: fnName, args: args })
-    })
-    .then(r => r.json())
-    .then(res => {
-      if (res && res.__error){ (onError||console.error)(res.__error); toast(res.__error, true); return; }
-      onSuccess(res);
-    })
-    .catch(err => { if (onError) onError(err); else { console.error(err); toast('Gagal menghubungi server.', true); } });
-  } else {
-    setTimeout(() => {
-      try { onSuccess(demoDispatch(fnName, args)); }
-      catch(e){ if (onError) onError(e); else console.error(e); }
-    }, 150);
-  }
+/* ---------- UTILS & HELPERS ---------- */
+function fmtRp(n) {
+  return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
 }
 
-function demoDispatch(fnName, args){
-  switch(fnName){
-    case 'login': {
-      const [u,p] = args;
-      const found = DEMO.users.find(x => x.username.toLowerCase() === String(u).toLowerCase());
-      if (!found) return { ok:false, message:'User tidak ditemukan.' };
-      if (!found.active) return { ok:false, message:'Akun nonaktif.' };
-      if (found.password !== p) return { ok:false, message:'Password salah.' };
-      return { ok:true, user:{ username:found.username, fullName:found.fullName, role:found.role } };
-    }
-    case 'getDashboardData': {
-      const [username, role] = args;
-      const caList = visibleCaDemo(username, role);
-      const ids = caList.map(c=>c.caId);
-      let allExp = [];
-      Object.keys(DEMO.expenses).forEach(k => { if (ids.indexOf(k)!==-1) allExp = allExp.concat(DEMO.expenses[k]); });
-      const settlements = DEMO.settlements.filter(s=>ids.indexOf(s.caId)!==-1);
-      const totalFunds = caList.reduce((s,c)=>s+c.budgetTotal, 0);
-      const activeSites = new Set(caList.filter(c=>c.status==='Active'||c.status==='Draft').map(c=>c.siteId)).size;
-      const pendingSettlements = settlements.filter(s=>s.status==='Pending Review').length;
-      const breakdown = {'Material (Local)':0,'Services (Jasa)':0,'Mob/Demob':0,'Other':0};
-      allExp.forEach(e => { breakdown[breakdown.hasOwnProperty(e.category)?e.category:'Other'] += e.amount; });
-      const recentSettlements = settlements.slice(0,6).map(s=>({settlementId:s.settlementId,siteId:s.siteId,projectId:s.projectId,amount:s.amount,status:s.status}));
-      return { totalFunds, activeSites, pendingSettlements, breakdown, caList, recentSettlements };
-    }
-    case 'getCAList': return visibleCaDemo(args[0], args[1]);
-    case 'createCA': {
-      const [payload, actingUser] = args;
-      const id = 'CA' + String(DEMO.ca.length+1).padStart(4,'0');
-      const total = (Number(payload.budgetMaterial)||0)+(Number(payload.budgetJasa)||0)+(Number(payload.budgetMobDemob)||0);
-      DEMO.ca.push(Object.assign({caId:id, budgetTotal:total, createdBy:actingUser}, payload));
-      return { ok:true, caId:id };
-    }
-    case 'getExpenses': return DEMO.expenses[args[0]] || [];
-    case 'addExpense': {
-      const [payload, actingUser] = args;
-      const id = 'EXP' + String(Math.floor(Math.random()*9000)+1000);
-      if (!DEMO.expenses[payload.caId]) DEMO.expenses[payload.caId] = [];
-      DEMO.expenses[payload.caId].push({expenseId:id, caId:payload.caId, category:payload.category, description:payload.description, amount:Number(payload.amount)||0, date:payload.date, inputBy:actingUser});
-      return { ok:true, expenseId:id };
-    }
-    case 'getSettlements': {
-      const [username, role] = args;
-      const ids = visibleCaDemo(username, role).map(c=>c.caId);
-      return DEMO.settlements.filter(s=>ids.indexOf(s.caId)!==-1);
-    }
-    case 'createSettlement': {
-      const [payload, actingUser] = args;
-      const id = 'STL' + String(Math.floor(Math.random()*9000)+1000);
-      const ca = DEMO.ca.find(c=>c.caId===payload.caId) || {};
-      DEMO.settlements.unshift({settlementId:id, caId:payload.caId, siteId:ca.siteId, projectId:ca.projectId, amount:Number(payload.amount)||0, receiptLink:'#', status:'Pending Review', notes:payload.notes||'', submittedBy:actingUser, submittedDate:new Date().toISOString()});
-      return { ok:true, settlementId:id, receiptLink:'#' };
-    }
-    case 'reviewSettlement': {
-      const [id, decision] = args;
-      const s = DEMO.settlements.find(x=>x.settlementId===id);
-      if (s) s.status = decision;
-      return { ok:true };
-    }
-    case 'setCaStatus': {
-      const [caId, status] = args;
-      const ca = DEMO.ca.find(c=>c.caId===caId);
-      if (ca) ca.status = status;
-      return { ok:true };
-    }
-    case 'getUsers': return DEMO.users.map(u=>({username:u.username,fullName:u.fullName,role:u.role,active:u.active}));
-    case 'createUser': {
-      const [payload] = args;
-      if (DEMO.users.some(u=>u.username.toLowerCase()===payload.username.toLowerCase())) return {ok:false,message:'Username sudah ada.'};
-      DEMO.users.push({username:payload.username,password:payload.password,fullName:payload.fullName,role:payload.role,active:true});
-      return { ok:true };
-    }
-    default: return null;
-  }
-}
-function visibleCaDemo(username, role){
-  if (role === 'admin') return DEMO.ca;
-  return DEMO.ca.filter(c => String(c.pic).toLowerCase() === String(username).toLowerCase());
-}
-
-/* ---------- UTILS ---------- */
-function fmtRp(n){ return 'Rp ' + (Number(n)||0).toLocaleString('id-ID'); }
-function toast(msg, isErr){
+function toast(msg, isErr) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show' + (isErr ? ' err' : '');
-  setTimeout(()=> t.className = 'toast', 2800);
+  setTimeout(() => t.className = 'toast', 3000);
 }
-function statusClass(s){ return String(s).replace(/\s+/g,''); }
 
-/* ---------- AUTH ---------- */
-function doLogin(){
+function statusClass(s) {
+  return String(s || '').replace(/\s+/g, '');
+}
+
+function showLoader(show) {
+  if (show) {
+    activeRequests++;
+    document.getElementById('globalLoader').style.display = 'block';
+  } else {
+    activeRequests = Math.max(0, activeRequests - 1);
+    if (activeRequests === 0) {
+      document.getElementById('globalLoader').style.display = 'none';
+    }
+  }
+}
+
+function setBtnLoading(btnId, isLoading, defaultText) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.disabled = isLoading;
+  if (isLoading) {
+    btn.innerHTML = `<span class="spinner"></span> Memproses...`;
+  } else {
+    btn.innerHTML = defaultText;
+  }
+}
+
+/* ---------- BRIDGE NETWORK CALL KE GOOGLE APPS SCRIPT ---------- */
+function callBackend(fnName, args, onSuccess, onError) {
+  showLoader(true);
+  fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fnName, args: args || [] })
+  })
+  .then(r => r.json())
+  .then(res => {
+    showLoader(false);
+    if (res && res.__error) {
+      toast(res.__error, true);
+      if (onError) onError(res.__error);
+      return;
+    }
+    if (onSuccess) onSuccess(res);
+  })
+  .catch(err => {
+    showLoader(false);
+    console.error('API Error:', err);
+    toast('Gagal terhubung ke Google Sheets: ' + (err.message || 'Network error'), true);
+    if (onError) onError(err);
+  });
+}
+
+/* ---------- AUTH & SESSION MANAGEMENT ---------- */
+function initSession() {
+  // Check theme
+  if (localStorage.getItem('casys_dark') === 'true') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('darkToggle').checked = true;
+  }
+
+  // Check saved session
+  const saved = localStorage.getItem('casys_user');
+  if (saved) {
+    try {
+      CURRENT_USER = JSON.parse(saved);
+      enterApp();
+      return;
+    } catch (e) {
+      localStorage.removeItem('casys_user');
+    }
+  }
+}
+
+function doLogin() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
   const errEl = document.getElementById('loginError');
   errEl.textContent = '';
-  if (!u || !p){ errEl.textContent = 'Masukkan username dan password.'; return; }
+
+  if (!u || !p) {
+    errEl.textContent = 'Masukkan username dan password.';
+    return;
+  }
+
+  setBtnLoading('loginBtn', true, 'Masuk ke Sistem');
+
   callBackend('login', [u, p], res => {
-    if (!res.ok){ errEl.textContent = res.message; return; }
+    setBtnLoading('loginBtn', false, 'Masuk ke Sistem');
+    if (!res.ok) {
+      errEl.textContent = res.message || 'Login gagal.';
+      return;
+    }
     CURRENT_USER = res.user;
+    localStorage.setItem('casys_user', JSON.stringify(CURRENT_USER));
     enterApp();
-  }, err => { errEl.textContent = 'Gagal terhubung ke backend.'; });
+  }, err => {
+    setBtnLoading('loginBtn', false, 'Masuk ke Sistem');
+    errEl.textContent = 'Gagal menghubungi server Google Sheets.';
+  });
 }
-function doLogout(){
+
+function doLogout() {
   CURRENT_USER = null;
+  localStorage.removeItem('casys_user');
   document.getElementById('app').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginUser').value = '';
   document.getElementById('loginPass').value = '';
+  document.getElementById('loginError').textContent = '';
 }
-function enterApp(){
+
+function enterApp() {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
-  document.getElementById('sideUserName').textContent = CURRENT_USER.fullName;
+  document.getElementById('sideUserName').textContent = CURRENT_USER.fullName || CURRENT_USER.username;
   document.getElementById('sideUserRole').textContent = CURRENT_USER.role;
-  document.getElementById('topName').textContent = CURRENT_USER.fullName;
+  document.getElementById('topName').textContent = CURRENT_USER.fullName || CURRENT_USER.username;
   document.getElementById('topRole').textContent = CURRENT_USER.role;
-  document.getElementById('topAvatar').textContent = CURRENT_USER.fullName.charAt(0).toUpperCase();
+  document.getElementById('topAvatar').textContent = (CURRENT_USER.fullName || CURRENT_USER.username).charAt(0).toUpperCase();
   document.getElementById('setUsername').textContent = CURRENT_USER.username;
-  document.getElementById('setFullName').textContent = CURRENT_USER.fullName;
+  document.getElementById('setFullName').textContent = CURRENT_USER.fullName || '-';
   document.getElementById('setRole').textContent = CURRENT_USER.role;
 
-  const masterNav = document.querySelector('.nav button[data-page="master"]');
+  const masterNav = document.getElementById('navMaster');
   if (masterNav) masterNav.style.display = (CURRENT_USER.role === 'admin') ? 'flex' : 'none';
 
   loadAll();
@@ -670,82 +999,108 @@ function enterApp(){
 document.getElementById('navList').addEventListener('click', e => {
   const btn = e.target.closest('button[data-page]');
   if (!btn) return;
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const page = btn.dataset.page;
-  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-  document.getElementById('page-'+page).style.display='block';
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + page).style.display = 'block';
+  
   const titles = {
-    dashboard:['Dashboard','Ringkasan dana CA dan settlement'],
-    master:['Master Data','Kelola data CA dan user (khusus admin)'],
-    expense:['Expense Entry','Catat pengeluaran per CA'],
-    settlement:['Settlement','Ajukan dan tinjau settlement struk/nota'],
-    reports:['Reports','Laporan realisasi vs budget'],
-    settings:['Settings','Preferensi & info akun']
+    dashboard: ['Dashboard', 'Ringkasan dana CA dan settlement'],
+    master: ['Master Data', 'Kelola data CA dan user (khusus admin)'],
+    expense: ['Expense Entry', 'Catat pengeluaran per CA'],
+    settlement: ['Settlement', 'Ajukan dan tinjau settlement struk/nota'],
+    reports: ['Reports', 'Laporan realisasi vs budget'],
+    settings: ['Settings', 'Preferensi & info akun']
   };
+  
   document.getElementById('pageTitle').textContent = titles[page][0];
   document.getElementById('pageSub').textContent = titles[page][1];
+  
   if (page === 'reports') renderReportTable();
 });
 
-/* ---------- DATA LOADING ---------- */
-function loadAll(){
+/* ---------- DATA LOADING FROM GOOGLE SHEETS ---------- */
+function loadAll() {
+  if (!CURRENT_USER) return;
+
+  // Load CA List
   callBackend('getCAList', [CURRENT_USER.username, CURRENT_USER.role], caList => {
-    STATE.caList = caList;
+    STATE.caList = Array.isArray(caList) ? caList : [];
     populateCaDropdowns();
     populateParentDropdown();
-    renderDashboard();
+    renderCaTable();
     renderMasterCaTable();
   });
+
+  // Load Settlements
   callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => {
-    STATE.settlements = list;
+    STATE.settlements = Array.isArray(list) ? list : [];
     renderSettlementTable();
+    renderSettlementBudgetInfo();
   });
-  if (CURRENT_USER.role === 'admin'){
-    callBackend('getUsers', [], list => { STATE.users = list; renderUsersTable(); });
-  }
+
+  // Load Dashboard Aggregate
+  renderDashboard();
+
+  // Load Users (Admin only for user table & PIC dropdown)
+  callBackend('getUsers', [], list => {
+    STATE.users = Array.isArray(list) ? list : [];
+    populatePicDropdown();
+    if (CURRENT_USER.role === 'admin') renderUsersTable();
+  });
 }
 
 /* ---------- DASHBOARD ---------- */
-function renderDashboard(){
+function renderDashboard() {
   callBackend('getDashboardData', [CURRENT_USER.username, CURRENT_USER.role], d => {
+    if (!d) return;
     document.getElementById('statFunds').textContent = fmtRp(d.totalFunds);
-    document.getElementById('statSites').textContent = d.activeSites;
-    document.getElementById('statPending').textContent = d.pendingSettlements;
-    renderDonut(d.breakdown);
+    document.getElementById('statSites').textContent = d.activeSites || 0;
+    document.getElementById('statPending').textContent = d.pendingSettlements || 0;
+    renderDonut(d.breakdown || {});
+    
     const tbody = document.getElementById('recentSettleBody');
     tbody.innerHTML = '';
-    document.getElementById('recentSettleEmpty').style.display = d.recentSettlements.length ? 'none' : 'block';
-    d.recentSettlements.forEach(s => {
-      tbody.innerHTML += `<tr><td>${s.settlementId}</td><td>${s.siteId}</td><td>${s.projectId}</td><td class="num">${fmtRp(s.amount)}</td><td><span class="badge ${statusClass(s.status)}">${s.status}</span></td></tr>`;
+    const recents = d.recentSettlements || [];
+    document.getElementById('recentSettleEmpty').style.display = recents.length ? 'none' : 'block';
+    recents.forEach(s => {
+      tbody.innerHTML += `<tr>
+        <td><b>${s.settlementId}</b></td>
+        <td>${s.siteId}</td>
+        <td>${s.projectId}</td>
+        <td class="num">${fmtRp(s.amount)}</td>
+        <td><span class="badge ${statusClass(s.status)}">${s.status}</span></td>
+      </tr>`;
     });
   });
-  renderCaTable();
 }
 
-function renderCaTable(){
+function renderCaTable() {
   const q = (document.getElementById('dashSearch').value || '').toLowerCase();
   const tbody = document.getElementById('caTableBody');
   tbody.innerHTML = '';
-  const originals = STATE.caList.filter(c=>c.type==='Original');
+  const originals = STATE.caList.filter(c => c.type === 'Original');
   let shown = 0;
+
   originals.forEach(o => {
-    const children = STATE.caList.filter(c=>c.type==='Additional' && c.parentCaId===o.caId);
-    const matches = (o.siteId+o.projectId+o.noCA+o.teamName).toLowerCase().includes(q);
+    const children = STATE.caList.filter(c => c.type === 'Additional' && c.parentCaId === o.caId);
+    const matches = (String(o.siteId) + String(o.projectId) + String(o.noCA || '') + String(o.teamName || '')).toLowerCase().includes(q);
     if (q && !matches) return;
     shown++;
     tbody.innerHTML += caRow(o, false);
     children.forEach(ch => tbody.innerHTML += caRow(ch, true));
   });
+
   document.getElementById('caTableEmpty').style.display = shown ? 'none' : 'block';
 }
 
-function caRow(c, isChild){
-  return `<tr class="${isChild?'additional-row':''}">
-    <td>${isChild?'&#8627; ':''}${c.siteId}</td>
+function caRow(c, isChild) {
+  return `<tr class="${isChild ? 'additional-row' : ''}">
+    <td>${isChild ? '&#8627; ' : ''}<b>${c.siteId}</b></td>
     <td>${c.projectId}</td>
-    <td>${c.noCA||'-'}</td>
-    <td>${c.teamName||'-'}</td>
+    <td>${c.noCA || '-'}</td>
+    <td>${c.teamName || '-'}</td>
     <td class="num">${fmtRp(c.budgetMaterial)}</td>
     <td class="num">${fmtRp(c.budgetJasa)}</td>
     <td class="num">${fmtRp(c.budgetMobDemob)}</td>
@@ -754,55 +1109,69 @@ function caRow(c, isChild){
   </tr>`;
 }
 
-function renderDonut(breakdown){
-  const total = Object.values(breakdown).reduce((a,b)=>a+b,0);
+function renderDonut(breakdown) {
+  const total = Object.values(breakdown).reduce((a, b) => a + Number(b || 0), 0);
   const donut = document.getElementById('donutEl');
   const legend = document.getElementById('legendEl');
-  if (!total){
+  
+  if (!total) {
     donut.style.background = 'var(--border)';
-    legend.innerHTML = '<div class="empty">Belum ada pengeluaran.</div>';
+    legend.innerHTML = '<div class="empty">Belum ada pengeluaran dicatat di GSheet.</div>';
     return;
   }
+
   let acc = 0;
   const stops = [];
   Object.keys(breakdown).forEach(cat => {
-    const val = breakdown[cat];
+    const val = Number(breakdown[cat] || 0);
     if (!val) return;
     const start = acc / total * 360;
     acc += val;
     const end = acc / total * 360;
-    stops.push(`${CATEGORY_COLORS[cat]} ${start}deg ${end}deg`);
+    stops.push(`${CATEGORY_COLORS[cat] || '#8FA0BD'} ${start}deg ${end}deg`);
   });
+
   donut.style.background = `conic-gradient(${stops.join(',')})`;
   legend.innerHTML = '';
   Object.keys(breakdown).forEach(cat => {
-    const val = breakdown[cat];
+    const val = Number(breakdown[cat] || 0);
     if (!val) return;
-    const pct = Math.round(val/total*100);
+    const pct = Math.round(val / total * 100);
     legend.innerHTML += `<div class="legend-row">
-      <div class="legend-left"><span class="dot" style="background:${CATEGORY_COLORS[cat]}"></span>${cat}</div>
+      <div class="legend-left"><span class="dot" style="background:${CATEGORY_COLORS[cat] || '#8FA0BD'}"></span>${cat}</div>
       <div><span class="legend-amt">${fmtRp(val)}</span><span class="legend-pct">${pct}%</span></div>
     </div>`;
   });
 }
 
-/* ---------- MASTER CA & USERS ---------- */
-function switchMasterTab(tab){
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
-  document.getElementById('masterTab-ca').style.display = tab==='ca' ? 'block':'none';
-  document.getElementById('masterTab-users').style.display = tab==='users' ? 'block':'none';
+/* ---------- MASTER CA & USERS (Admin Only) ---------- */
+function switchMasterTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('masterTab-ca').style.display = tab === 'ca' ? 'block' : 'none';
+  document.getElementById('masterTab-users').style.display = tab === 'users' ? 'block' : 'none';
 }
-document.getElementById('mType').addEventListener('change', e=>{
-  document.getElementById('parentWrap').style.display = e.target.value==='Additional' ? 'block' : 'none';
+
+document.getElementById('mType').addEventListener('change', e => {
+  document.getElementById('parentWrap').style.display = e.target.value === 'Additional' ? 'block' : 'none';
 });
-function populateParentDropdown(){
+
+function populateParentDropdown() {
   const sel = document.getElementById('mParent');
-  sel.innerHTML = STATE.caList.filter(c=>c.type==='Original').map(c=>`<option value="${c.caId}">${c.caId} — ${c.siteId} (${c.projectId})</option>`).join('');
+  sel.innerHTML = STATE.caList.filter(c => c.type === 'Original').map(c => `<option value="${c.caId}">${c.caId} — ${c.siteId} (${c.projectId})</option>`).join('');
 }
-function submitCA(){
+
+function populatePicDropdown() {
+  const sel = document.getElementById('mPic');
+  if (!sel) return;
+  const users = STATE.users.length ? STATE.users : [];
+  sel.innerHTML = '<option value="">-- Pilih PIC Project Manager --</option>' + 
+    users.filter(u => u.active !== false).map(u => `<option value="${u.username}">${u.fullName || u.username} (${u.role})</option>`).join('');
+}
+
+function submitCA() {
   const payload = {
     type: document.getElementById('mType').value,
-    parentCaId: document.getElementById('mType').value==='Additional' ? document.getElementById('mParent').value : '',
+    parentCaId: document.getElementById('mType').value === 'Additional' ? document.getElementById('mParent').value : '',
     siteId: document.getElementById('mSiteId').value.trim(),
     siteName: document.getElementById('mSiteName').value.trim(),
     projectId: document.getElementById('mProjectId').value.trim(),
@@ -814,105 +1183,182 @@ function submitCA(){
     budgetMobDemob: document.getElementById('mMob').value,
     status: document.getElementById('mStatus').value
   };
-  if (!payload.siteId || !payload.projectId){ toast('Site ID dan Project ID wajib diisi.', true); return; }
+
+  if (!payload.siteId || !payload.projectId) {
+    toast('Site ID dan Project ID wajib diisi.', true);
+    return;
+  }
+
+  setBtnLoading('btnSaveCA', true, 'Simpan CA ke Spreadsheet');
+
   callBackend('createCA', [payload, CURRENT_USER.username], res => {
-    if (!res.ok){ toast(res.message||'Gagal menyimpan.', true); return; }
+    setBtnLoading('btnSaveCA', false, 'Simpan CA ke Spreadsheet');
+    if (!res.ok) {
+      toast(res.message || 'Gagal menyimpan CA.', true);
+      return;
+    }
     toast('CA baru berhasil dibuat: ' + res.caId);
-    ['mSiteId','mSiteName','mProjectId','mNoCA','mTeam','mPic'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('mMaterial').value = 0; document.getElementById('mJasa').value = 0; document.getElementById('mMob').value = 0;
+    ['mSiteId','mSiteName','mProjectId','mNoCA','mTeam'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('mMaterial').value = 0;
+    document.getElementById('mJasa').value = 0;
+    document.getElementById('mMob').value = 0;
     loadAll();
-  });
+  }, () => setBtnLoading('btnSaveCA', false, 'Simpan CA ke Spreadsheet'));
 }
-function renderMasterCaTable(){
+
+function renderMasterCaTable() {
   const q = (document.getElementById('masterSearch').value || '').toLowerCase();
   const tbody = document.getElementById('masterCaTableBody');
   tbody.innerHTML = '';
-  STATE.caList.filter(c => (c.caId+c.siteId+c.projectId+c.pic).toLowerCase().includes(q)).forEach(c => {
+  const filtered = STATE.caList.filter(c => (String(c.caId) + String(c.siteId) + String(c.projectId) + String(c.pic || '')).toLowerCase().includes(q));
+  
+  document.getElementById('masterCaTableEmpty').style.display = filtered.length ? 'none' : 'block';
+
+  filtered.forEach(c => {
     let actionBtn = '<span class="muted">-</span>';
-    if (CURRENT_USER.role === 'admin'){
-      if (c.status === 'Active'){
+    if (CURRENT_USER.role === 'admin') {
+      if (c.status === 'Active') {
         actionBtn = `<button class="btn sm" onclick="changeCaStatus('${c.caId}','Settled')">Mark Settled</button>`;
-      } else if (c.status === 'Settled'){
+      } else if (c.status === 'Settled') {
         actionBtn = `<button class="btn sm danger" onclick="changeCaStatus('${c.caId}','Closed')">Close CA</button>`;
       }
     }
     tbody.innerHTML += `<tr>
-      <td>${c.caId}</td><td>${c.type}</td><td>${c.siteId}</td><td>${c.projectId}</td>
-      <td class="num">${fmtRp(c.budgetTotal)}</td><td>${c.pic||'-'}</td>
+      <td><b>${c.caId}</b></td>
+      <td>${c.type}</td>
+      <td>${c.siteId}</td>
+      <td>${c.projectId}</td>
+      <td class="num">${fmtRp(c.budgetTotal)}</td>
+      <td>${c.pic || '-'}</td>
       <td><span class="badge ${statusClass(c.status)}">${c.status}</span></td>
       <td>${actionBtn}</td>
     </tr>`;
   });
 }
-function changeCaStatus(caId, newStatus){
+
+function changeCaStatus(caId, newStatus) {
+  if (!confirm(`Ubah status CA ${caId} menjadi ${newStatus}?`)) return;
   callBackend('setCaStatus', [caId, newStatus, CURRENT_USER.username], res => {
-    if (!res.ok){ toast(res.message||'Gagal update status.', true); return; }
-    toast(`CA ${caId} diubah ke ${newStatus}`);
+    if (!res.ok) {
+      toast(res.message || 'Gagal update status.', true);
+      return;
+    }
+    toast(`CA ${caId} berhasil diubah ke ${newStatus}`);
     loadAll();
   });
 }
-function submitUser(){
+
+function submitUser() {
   const payload = {
     username: document.getElementById('uUsername').value.trim(),
     password: document.getElementById('uPassword').value,
     fullName: document.getElementById('uFullName').value.trim(),
     role: document.getElementById('uRole').value
   };
-  if (!payload.username || !payload.password){ toast('Username & password wajib diisi.', true); return; }
+
+  if (!payload.username || !payload.password) {
+    toast('Username & password wajib diisi.', true);
+    return;
+  }
+
+  setBtnLoading('btnSaveUser', true, 'Simpan User');
+
   callBackend('createUser', [payload], res => {
-    if (!res.ok){ toast(res.message||'Gagal.', true); return; }
+    setBtnLoading('btnSaveUser', false, 'Simpan User');
+    if (!res.ok) {
+      toast(res.message || 'Gagal menambahkan user.', true);
+      return;
+    }
     toast('User baru berhasil ditambahkan.');
-    ['uUsername','uPassword','uFullName'].forEach(id=>document.getElementById(id).value='');
-    callBackend('getUsers', [], list=>{ STATE.users=list; renderUsersTable(); });
-  });
+    ['uUsername','uPassword','uFullName'].forEach(id => document.getElementById(id).value = '');
+    callBackend('getUsers', [], list => {
+      STATE.users = list;
+      renderUsersTable();
+      populatePicDropdown();
+    });
+  }, () => setBtnLoading('btnSaveUser', false, 'Simpan User'));
 }
-function renderUsersTable(){
+
+function renderUsersTable() {
   const tbody = document.getElementById('usersTableBody');
-  tbody.innerHTML = STATE.users.map(u=>`<tr><td>${u.username}</td><td>${u.fullName}</td><td>${u.role}</td><td>${u.active?'Active':'Nonaktif'}</td></tr>`).join('');
+  tbody.innerHTML = STATE.users.map(u => `<tr>
+    <td><b>${u.username}</b></td>
+    <td>${u.fullName || '-'}</td>
+    <td><span class="role-badge">${u.role}</span></td>
+    <td><span class="badge ${u.active !== false ? 'Active' : 'Closed'}">${u.active !== false ? 'Active' : 'Nonaktif'}</span></td>
+  </tr>`).join('');
 }
 
 /* ---------- EXPENSE ENTRY ---------- */
-function populateCaDropdowns(){
-  const opts = STATE.caList.map(c=>`<option value="${c.caId}">${c.caId} — ${c.siteId} (${c.type})</option>`).join('');
-  document.getElementById('eCaId').innerHTML = opts;
-  document.getElementById('sCaId').innerHTML = opts;
-  document.getElementById('eDate').value = new Date().toISOString().slice(0,10);
+function populateCaDropdowns() {
+  const opts = STATE.caList.map(c => `<option value="${c.caId}">${c.caId} — ${c.siteId} (${c.type})</option>`).join('');
+  document.getElementById('eCaId').innerHTML = opts || '<option value="">(Belum ada CA)</option>';
+  document.getElementById('sCaId').innerHTML = opts || '<option value="">(Belum ada CA)</option>';
+  document.getElementById('eDate').value = new Date().toISOString().slice(0, 10);
   renderExpenseList();
   renderSettlementBudgetInfo();
 }
-function renderExpenseList(){
+
+function renderExpenseList() {
   const caId = document.getElementById('eCaId').value;
   const tbody = document.getElementById('expenseTableBody');
   const budgetPanel = document.getElementById('expenseBudgetPanel');
-  if (!caId){ tbody.innerHTML=''; document.getElementById('expenseTableEmpty').style.display='block'; budgetPanel.style.display='none'; return; }
+
+  if (!caId) {
+    tbody.innerHTML = '';
+    document.getElementById('expenseTableEmpty').style.display = 'block';
+    budgetPanel.style.display = 'none';
+    return;
+  }
+
   callBackend('getExpenses', [caId], list => {
     tbody.innerHTML = '';
-    document.getElementById('expenseTableEmpty').style.display = list.length ? 'none' : 'block';
-    list.forEach(e => {
-      tbody.innerHTML += `<tr><td>${e.date}</td><td>${e.category}</td><td>${e.description}</td><td class="num">${fmtRp(e.amount)}</td><td>${e.inputBy}</td></tr>`;
+    const expenses = Array.isArray(list) ? list : [];
+    document.getElementById('expenseTableEmpty').style.display = expenses.length ? 'none' : 'block';
+    
+    expenses.forEach(e => {
+      tbody.innerHTML += `<tr>
+        <td>${e.date ? String(e.date).slice(0,10) : '-'}</td>
+        <td>${e.category}</td>
+        <td>${e.description}</td>
+        <td class="num">${fmtRp(e.amount)}</td>
+        <td>${e.inputBy || '-'}</td>
+      </tr>`;
     });
-    const ca = STATE.caList.find(c=>c.caId===caId);
-    if (ca){
+
+    const ca = STATE.caList.find(c => c.caId === caId);
+    if (ca) {
       budgetPanel.style.display = 'block';
-      document.getElementById('expenseCaLabel').textContent = ca.siteId + ' (' + ca.caId + ')';
-      const cats = [['Material (Local)', ca.budgetMaterial],['Services (Jasa)', ca.budgetJasa],['Mob/Demob', ca.budgetMobDemob]];
+      document.getElementById('expenseCaLabel').textContent = `${ca.siteId} (${ca.caId})`;
+      const cats = [
+        ['Material (Local)', ca.budgetMaterial],
+        ['Services (Jasa)', ca.budgetJasa],
+        ['Mob/Demob', ca.budgetMobDemob]
+      ];
+      
       const realized = {};
-      list.forEach(e => realized[e.category] = (realized[e.category]||0) + Number(e.amount));
-      document.getElementById('expenseBudgetBars').innerHTML = cats.map(([cat,budget]) => {
-        const used = realized[cat]||0;
-        const pct = budget>0 ? Math.min(100, Math.round(used/budget*100)) : (used>0?100:0);
-        const over = used > budget;
+      expenses.forEach(e => realized[e.category] = (realized[e.category] || 0) + Number(e.amount || 0));
+      
+      document.getElementById('expenseBudgetBars').innerHTML = cats.map(([cat, budget]) => {
+        const used = realized[cat] || 0;
+        const bgNum = Number(budget || 0);
+        const pct = bgNum > 0 ? Math.min(100, Math.round(used / bgNum * 100)) : (used > 0 ? 100 : 0);
+        const over = used > bgNum;
         return `<div style="margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;font-size:12.5px;">
-            <span>${cat}</span><span style="color:${over?'var(--red)':'var(--text-soft)'};font-weight:600;">${fmtRp(used)} / ${fmtRp(budget)}</span>
+            <span>${cat}</span>
+            <span style="color:${over ? 'var(--red)' : 'var(--text-soft)'};font-weight:600;">${fmtRp(used)} / ${fmtRp(bgNum)}</span>
           </div>
-          <div class="progress-bar ${over?'over':''}"><div style="width:${pct}%"></div></div>
+          <div class="progress-bar ${over ? 'over' : ''}"><div style="width:${pct}%"></div></div>
         </div>`;
       }).join('');
-    } else { budgetPanel.style.display = 'none'; }
+    } else {
+      budgetPanel.style.display = 'none';
+    }
   });
 }
-function submitExpense(){
+
+function submitExpense() {
   const payload = {
     caId: document.getElementById('eCaId').value,
     category: document.getElementById('eCategory').value,
@@ -920,97 +1366,144 @@ function submitExpense(){
     amount: document.getElementById('eAmount').value,
     description: document.getElementById('eDesc').value.trim()
   };
-  if (!payload.caId || !payload.amount){ toast('Pilih CA dan masukkan jumlah pengeluaran.', true); return; }
+
+  if (!payload.caId || !payload.amount) {
+    toast('Pilih CA dan masukkan jumlah nominal pengeluaran.', true);
+    return;
+  }
+
+  setBtnLoading('btnSaveExpense', true, 'Simpan Pengeluaran');
+
   callBackend('addExpense', [payload, CURRENT_USER.username], res => {
-    if (!res.ok){ toast('Gagal menyimpan.', true); return; }
-    toast('Pengeluaran berhasil dicatat.');
+    setBtnLoading('btnSaveExpense', false, 'Simpan Pengeluaran');
+    if (!res.ok) {
+      toast('Gagal menyimpan pengeluaran.', true);
+      return;
+    }
+    toast('Pengeluaran berhasil dicatat ke Google Sheets.');
     document.getElementById('eAmount').value = '';
     document.getElementById('eDesc').value = '';
     renderExpenseList();
     renderDashboard();
-  });
+  }, () => setBtnLoading('btnSaveExpense', false, 'Simpan Pengeluaran'));
 }
 
 /* ---------- SETTLEMENT ---------- */
-function handleFileSelect(files){
+function handleFileSelect(files) {
   if (!files || !files.length) return;
   const f = files[0];
-  if (f.size > 10 * 1024 * 1024){ toast('Ukuran file maksimal 10 MB.', true); return; }
+  if (f.size > 10 * 1024 * 1024) {
+    toast('Ukuran file maksimal 10 MB.', true);
+    return;
+  }
   selectedFile = f;
   const reader = new FileReader();
   reader.onload = () => {
     selectedFile.base64 = reader.result;
     const preview = document.getElementById('filePreview');
     preview.style.display = 'block';
-    preview.textContent = '✓ ' + f.name + ' (' + Math.round(f.size/1024) + ' KB)';
+    preview.textContent = '✓ ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
   };
   reader.readAsDataURL(f);
 }
+
 ['dragover','dragleave','drop'].forEach(evt => {
-  document.getElementById('uploadZone').addEventListener(evt, e => {
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener(evt, e => {
     e.preventDefault();
-    document.getElementById('uploadZone').classList.toggle('drag', evt==='dragover');
-    if (evt==='drop') handleFileSelect(e.dataTransfer.files);
+    zone.classList.toggle('drag', evt === 'dragover');
+    if (evt === 'drop') handleFileSelect(e.dataTransfer.files);
   });
 });
-function caSettlementSummary(caId){
-  const ca = STATE.caList.find(c=>c.caId===caId);
+
+function caSettlementSummary(caId) {
+  const ca = STATE.caList.find(c => c.caId === caId);
   if (!ca) return null;
-  const related = STATE.settlements.filter(s=>s.caId===caId);
-  const approved = related.filter(s=>s.status==='Approved').reduce((s,x)=>s+Number(x.amount||0),0);
-  const pending = related.filter(s=>s.status==='Pending Review').reduce((s,x)=>s+Number(x.amount||0),0);
-  const remaining = Number(ca.budgetTotal) - (approved + pending);
-  return { budgetTotal: Number(ca.budgetTotal), approved, pending, remaining };
+  const related = STATE.settlements.filter(s => s.caId === caId);
+  const approved = related.filter(s => s.status === 'Approved').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const pending = related.filter(s => s.status === 'Pending Review').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const remaining = Number(ca.budgetTotal || 0) - (approved + pending);
+  return { budgetTotal: Number(ca.budgetTotal || 0), approved, pending, remaining };
 }
-function renderSettlementBudgetInfo(){
+
+function renderSettlementBudgetInfo() {
   const caId = document.getElementById('sCaId').value;
   const box = document.getElementById('sBudgetInfo');
   const sum = caSettlementSummary(caId);
-  if (!sum){ box.style.display='none'; return; }
+  if (!sum) { box.style.display = 'none'; return; }
   box.style.display = 'block';
   box.innerHTML = `Budget CA: <b>${fmtRp(sum.budgetTotal)}</b> &middot; Disetujui: <b>${fmtRp(sum.approved)}</b>`
     + (sum.pending ? ` &middot; Menunggu Review: <b>${fmtRp(sum.pending)}</b>` : '')
-    + ` &middot; Sisa Plafon: <b style="color:${sum.remaining<=0?'var(--red)':'var(--teal)'}">${fmtRp(sum.remaining)}</b>`;
+    + ` &middot; Sisa Plafon: <b style="color:${sum.remaining <= 0 ? 'var(--red)' : 'var(--teal)'}">${fmtRp(sum.remaining)}</b>`;
 }
-function submitSettlement(){
+
+function submitSettlement() {
   const payload = {
     caId: document.getElementById('sCaId').value,
     amount: document.getElementById('sAmount').value,
     notes: document.getElementById('sNotes').value.trim(),
-    date: new Date().toISOString().slice(0,10),
+    date: new Date().toISOString().slice(0, 10),
     fileBase64: selectedFile ? selectedFile.base64 : null,
     fileName: selectedFile ? selectedFile.name : null,
     mimeType: selectedFile ? selectedFile.type : null
   };
-  if (!payload.caId || !payload.amount){ toast('Pilih CA dan masukkan nominal struk.', true); return; }
-  const sum = caSettlementSummary(payload.caId);
-  if (sum && Number(payload.amount) > sum.remaining){
-    toast(`Nominal melebihi sisa budget (${fmtRp(sum.remaining)}).`, true); return;
+
+  if (!payload.caId || !payload.amount) {
+    toast('Pilih CA dan masukkan nominal struk.', true);
+    return;
   }
+
+  const sum = caSettlementSummary(payload.caId);
+  if (sum && Number(payload.amount) > sum.remaining) {
+    toast(`Nominal melebihi sisa budget (${fmtRp(sum.remaining)}).`, true);
+    return;
+  }
+
+  setBtnLoading('btnSaveSettlement', true, 'Kirim Settlement ke Backend');
+
   callBackend('createSettlement', [payload, CURRENT_USER.username], res => {
-    if (!res.ok){ toast(res.message||'Gagal mengirim settlement.', true); return; }
-    toast('Settlement terkirim: ' + res.settlementId);
-    document.getElementById('sAmount').value=''; document.getElementById('sNotes').value='';
-    selectedFile = null; document.getElementById('filePreview').style.display='none'; document.getElementById('sFile').value='';
-    callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => { STATE.settlements = list; renderSettlementTable(); renderSettlementBudgetInfo(); });
+    setBtnLoading('btnSaveSettlement', false, 'Kirim Settlement ke Backend');
+    if (!res.ok) {
+      toast(res.message || 'Gagal mengirim settlement.', true);
+      return;
+    }
+    toast('Settlement berhasil dikirim: ' + res.settlementId);
+    document.getElementById('sAmount').value = '';
+    document.getElementById('sNotes').value = '';
+    selectedFile = null;
+    document.getElementById('filePreview').style.display = 'none';
+    document.getElementById('sFile').value = '';
+    
+    callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => {
+      STATE.settlements = list;
+      renderSettlementTable();
+      renderSettlementBudgetInfo();
+    });
     renderDashboard();
-  });
+  }, () => setBtnLoading('btnSaveSettlement', false, 'Kirim Settlement ke Backend'));
 }
-function renderSettlementTable(){
+
+function renderSettlementTable() {
   const filter = document.getElementById('settleFilter').value;
   const tbody = document.getElementById('settleTableBody');
   const list = STATE.settlements.filter(s => !filter || s.status === filter);
   document.getElementById('settleTableEmpty').style.display = list.length ? 'none' : 'block';
-  document.getElementById('settleActionHead').style.display = CURRENT_USER.role==='admin' ? '' : 'none';
+  document.getElementById('settleActionHead').style.display = CURRENT_USER.role === 'admin' ? '' : 'none';
+
   tbody.innerHTML = list.map(s => {
-    const receipt = s.receiptLink && s.receiptLink !== '#' ? `<a href="${s.receiptLink}" target="_blank">Lihat Bukti</a>` : (s.receiptLink==='#'?'[Demo File]':'<span class="muted">-</span>');
+    const receipt = s.receiptLink && s.receiptLink !== '#' 
+      ? `<a href="${s.receiptLink}" target="_blank" rel="noopener">&#128065; Lihat Struk</a>` 
+      : '<span class="muted">-</span>';
+      
     let actions = '<span class="muted">-</span>';
-    if (CURRENT_USER.role === 'admin' && s.status === 'Pending Review'){
+    if (CURRENT_USER.role === 'admin' && s.status === 'Pending Review') {
       actions = `<button class="btn sm teal" onclick="doReview('${s.settlementId}','Approved')">Approve</button>
                  <button class="btn sm danger" onclick="doReview('${s.settlementId}','Rejected')">Reject</button>`;
     }
     return `<tr>
-      <td>${s.settlementId}</td><td>${s.siteId}</td><td>${s.projectId}</td>
+      <td><b>${s.settlementId}</b></td>
+      <td>${s.siteId}</td>
+      <td>${s.projectId}</td>
       <td class="num">${fmtRp(s.amount)}</td>
       <td class="link-cell">${receipt}</td>
       <td><span class="badge ${statusClass(s.status)}">${s.status}</span></td>
@@ -1018,35 +1511,54 @@ function renderSettlementTable(){
     </tr>`;
   }).join('');
 }
-function doReview(id, decision){
+
+function doReview(id, decision) {
+  if (!confirm(`Yakin ingin memproses status settlement ${id} menjadi ${decision}?`)) return;
   callBackend('reviewSettlement', [id, decision, CURRENT_USER.username], res => {
-    if (!res.ok){ toast(res.message||'Gagal memproses.', true); return; }
+    if (!res.ok) {
+      toast(res.message || 'Gagal memproses review.', true);
+      return;
+    }
     toast('Settlement berhasil di-' + decision.toLowerCase());
-    callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => { STATE.settlements = list; renderSettlementTable(); loadAll(); });
+    callBackend('getSettlements', [CURRENT_USER.username, CURRENT_USER.role], list => {
+      STATE.settlements = list;
+      renderSettlementTable();
+      loadAll();
+    });
   });
 }
 
 /* ---------- REPORTS ---------- */
-function renderReportTable(){
+function renderReportTable() {
   const tbody = document.getElementById('reportTableBody');
-  tbody.innerHTML = '<tr><td colspan="7" class="empty">Menghitung laporan realisasi...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="7" class="empty"><span class="spinner-dark"></span> Menghitung laporan realisasi dari Google Sheets...</td></tr>';
+  
+  if (!STATE.caList || !STATE.caList.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada data CA di Google Sheets.</td></tr>';
+    return;
+  }
+
   const rows = [];
   let pending = STATE.caList.length;
-  if (!pending){ tbody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada data CA.</td></tr>'; return; }
+
   STATE.caList.forEach(ca => {
     callBackend('getExpenses', [ca.caId], list => {
-      const realized = list.reduce((s,e)=>s+Number(e.amount||0), 0);
+      const expList = Array.isArray(list) ? list : [];
+      const realized = expList.reduce((s, e) => s + Number(e.amount || 0), 0);
       rows.push({ ca, realized });
       pending--;
-      if (pending === 0){
-        rows.sort((a,b)=> a.ca.caId.localeCompare(b.ca.caId));
+      
+      if (pending === 0) {
+        rows.sort((a, b) => String(a.ca.caId).localeCompare(String(b.ca.caId)));
         tbody.innerHTML = rows.map(r => {
-          const sisa = Number(r.ca.budgetTotal) - r.realized;
+          const sisa = Number(r.ca.budgetTotal || 0) - r.realized;
           return `<tr>
-            <td>${r.ca.caId}</td><td>${r.ca.siteId}</td><td>${r.ca.projectId}</td>
+            <td><b>${r.ca.caId}</b></td>
+            <td>${r.ca.siteId}</td>
+            <td>${r.ca.projectId}</td>
             <td class="num">${fmtRp(r.ca.budgetTotal)}</td>
             <td class="num">${fmtRp(r.realized)}</td>
-            <td class="num" style="color:${sisa<0?'var(--red)':'var(--teal)'};font-weight:600;">${fmtRp(sisa)}</td>
+            <td class="num" style="color:${sisa < 0 ? 'var(--red)' : 'var(--teal)'};font-weight:600;">${fmtRp(sisa)}</td>
             <td><span class="badge ${statusClass(r.ca.status)}">${r.ca.status}</span></td>
           </tr>`;
         }).join('');
@@ -1054,26 +1566,46 @@ function renderReportTable(){
     });
   });
 }
-function exportCsv(){
-  const rows = [['CA ID','Site ID','Project ID','Budget Total','Status']];
-  STATE.caList.forEach(c => rows.push([`"${c.caId}"`, `"${c.siteId}"`, `"${c.projectId}"`, c.budgetTotal, `"${c.status}"`]));
+
+function exportCsv() {
+  const rows = [['CA ID', 'Site ID', 'Project ID', 'No CA', 'Team', 'PIC', 'Budget Total', 'Status']];
+  STATE.caList.forEach(c => rows.push([
+    `"${c.caId}"`,
+    `"${c.siteId}"`,
+    `"${c.projectId}"`,
+    `"${c.noCA || ''}"`,
+    `"${c.teamName || ''}"`,
+    `"${c.pic || ''}"`,
+    c.budgetTotal || 0,
+    `"${c.status}"`
+  ]));
+  
   const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\r\n');
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `casys-report-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `casys-report-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
 }
 
-/* ---------- SETTINGS ---------- */
-function toggleDark(){
+/* ---------- SETTINGS & THEME ---------- */
+function toggleDark() {
   const isDark = document.getElementById('darkToggle').checked;
   document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('casys_dark', isDark);
   toast('Mode ' + (isDark ? 'Gelap' : 'Terang') + ' diaktifkan.');
 }
 
-/* ENTER KEY LOGIN */
-document.getElementById('loginPass').addEventListener('keydown', e=>{ if (e.key==='Enter') doLogin(); });
+/* ---------- EVENT LISTENERS ---------- */
+document.getElementById('loginPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+document.getElementById('loginUser').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('loginPass').focus();
+});
+
+// Jalankan inisialisasi sesi saat halaman dimuat
+window.addEventListener('DOMContentLoaded', initSession);
 </script>
 </body>
 </html>
